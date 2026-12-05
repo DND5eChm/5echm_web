@@ -1201,7 +1201,7 @@ html.webhelp-topic-document .statblock-layout-scroll {
   -webkit-overflow-scrolling: touch;
 }
 
-@media (max-width: 767px) {
+@media screen and (max-width: 767px) {
   html.webhelp-topic-document .statblock-view-toggle__button {
     display: inline-flex;
   }

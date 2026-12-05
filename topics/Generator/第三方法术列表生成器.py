@@ -12,7 +12,7 @@ spell_file_list = [
     "第三方/谦卑林/新法术详述.htm",
     "第三方/谦卑林故事集/新法术.htm",
     "第三方/黯潮之书/法术/法术详述.htm",
-    "第三方/邪狱使/邪狱使法术.htm",
+    "第三方/邪狱使/新法术.htm",
     "第三方/胧忆岛/法术.htm",
     "第三方/瓦尔达的秘密尖塔/玩家包1/法术.htm",
     "第三方/瓦尔达的秘密尖塔/铳士/法术.htm",
@@ -74,7 +74,7 @@ short_cut: dict[str,str] = {
     "法师" : "法",
     "奇械师" : "械",
     "魔战士":"魔",
-    "无职" : "无"
+    "特殊" : "特"
 }
 
 class_list = ["吟游诗人","牧师","德鲁伊","圣武士","游侠","术士","法师","魔契师","奇械师","魔战士"]
@@ -166,7 +166,7 @@ class Spell:
         if "邪术师" in self.spell_subline:
             self.spell_classes.append("魔契师")
         if len(self.spell_classes) == 0:  # 如果没有匹配到任何职业
-            self.spell_classes.append("无职")
+            self.spell_classes.append("特殊")
                 
     def output_id_and_link(self,_class="合作方万法大全") -> str:
         display_name = self.spell_name+self.spell_name_en

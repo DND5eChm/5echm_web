@@ -1109,14 +1109,28 @@
     };
   }
 
-  function parseSummary(block) {
-    var tables = toArray(block.querySelectorAll("table")).filter(function (table) {
-      return !table.classList.contains("stat-abilities");
+  function statBlockTables(block) {
+    return toArray(block.querySelectorAll("table")).filter(function (table) {
+      var parentTable = ancestorElement(table, "table");
+      return !parentTable || !block.contains(parentTable);
     });
-    if (!tables.length) return [];
-    var first = tables[0];
+  }
+
+  function findSummaryTable(block, abilityTable) {
+    return statBlockTables(block).filter(function (table) {
+      if (table === abilityTable) return false;
+      return toArray(table.rows).some(function (row) {
+        return directCells(row, "td").some(function (cell) {
+          var label = labelFromCell(cell);
+          return Object.keys(LABELS).some(function (key) { return matchesLabel(label, LABELS[key]); });
+        });
+      });
+    })[0] || null;
+  }
+
+  function parseSummary(table) {
     var values = [];
-    toArray(first.querySelectorAll("tr")).forEach(function (row) {
+    toArray(table ? table.rows : []).forEach(function (row) {
       directCells(row, "td").forEach(function (cell) {
         var item = findLabelValue(cell);
         if (item.label) {
@@ -1132,76 +1146,84 @@
     return values;
   }
 
-  function abilityLabelCount(table) {
-    var keys = {};
-    toArray(table ? table.querySelectorAll("td, th") : []).forEach(function (cell) {
-      var key = ABILITY_LABELS[nodeText(cell).toLowerCase()];
-      if (key) keys[key] = true;
-    });
-    return Object.keys(keys).length;
+  function legacyAbilityKeys(table) {
+    var cells = directCells(table.rows[0]);
+    if (cells.length !== 6) return [];
+    var keys = cells.map(function (cell) { return ABILITY_LABELS[nodeText(cell).toLowerCase()]; });
+    if (keys.some(function (key, index) { return !key || keys.indexOf(key) !== index; })) return [];
+    return keys;
   }
 
   function findAbilityTable(block) {
-    var explicit = block.querySelector("table.stat-abilities");
-    if (explicit) return explicit;
-    return toArray(block.querySelectorAll("table")).filter(function (table) {
-      return abilityLabelCount(table) >= 6;
+    var tables = statBlockTables(block);
+    // The legacy header row also contains all six labels; it is not a modern row.
+    var explicit = tables.filter(function (table) { return table.classList.contains("stat-abilities"); })[0];
+    if (explicit) return { table: explicit, format: "modern" };
+    var legacy = tables.filter(function (table) {
+      return legacyAbilityKeys(table).length === 6;
     })[0] || null;
+    return legacy ? { table: legacy, format: "legacy" } : null;
+  }
+
+  function normalizeAbilityBonus(value) {
+    return cleanText(value).replace(/−/g, "-").replace(/^([+\-])\s+/, "$1");
+  }
+
+  function validAbilities(abilities, format) {
+    var keys = {};
+    return abilities.length === 6 && abilities.every(function (ability) {
+      if (!ABILITY_NAMES[ability.key] || keys[ability.key] || !/^\d+$/.test(ability.score)) return false;
+      keys[ability.key] = true;
+      if (ability.modifier && !/^[+\-]?\d+$/.test(ability.modifier)) return false;
+      if (ability.save && !/^[+\-]?\d+$/.test(ability.save)) return false;
+      return format !== "modern" || Boolean(ability.modifier && ability.save);
+    });
   }
 
   function parseModernAbilities(table) {
     var result = [];
     if (!table) return result;
-    toArray(table.querySelectorAll("tr")).forEach(function (row) {
+    toArray(table.rows).forEach(function (row) {
       var cells = directCells(row);
       for (var index = 0; index < cells.length; index += 1) {
         var name = nodeText(cells[index]);
         var key = ABILITY_LABELS[name.toLowerCase()];
         if (!key) continue;
-        if (result.some(function (ability) { return ability.key === key; })) continue;
         var score = cells[index + 1] && nodeText(cells[index + 1]);
-        var modifier = cells[index + 2] && nodeText(cells[index + 2]);
-        var save = cells[index + 3] && nodeText(cells[index + 3]);
+        var modifier = normalizeAbilityBonus(cells[index + 2] && nodeText(cells[index + 2]));
+        var save = normalizeAbilityBonus(cells[index + 3] && nodeText(cells[index + 3]));
         result.push({ key: key, label: ABILITY_NAMES[key], score: score || "", modifier: modifier || "", save: save || "" });
       }
     });
     return result;
   }
 
-  function parseLegacyAbilities(block) {
+  function parseLegacyAbilities(table) {
     var result = [];
-    toArray(block.querySelectorAll("table")).some(function (table) {
-      var rows = toArray(table.querySelectorAll("tr"));
-      if (rows.length < 2) return false;
-      var headers = directCells(rows[0], "th");
-      if (headers.length !== 6) return false;
-      var keys = headers.map(function (cell) { return ABILITY_LABELS[nodeText(cell).toLowerCase()]; });
-      if (keys.some(function (key) { return !key; })) return false;
-      var values = directCells(rows[1], "td");
-      if (values.length < 6) return false;
-      keys.forEach(function (key, index) {
-        var text = nodeText(values[index]);
-        var match = /^(\d+)(?:\s*\(\s*([+\-−]?\d+)\s*\))?/.exec(text);
-        result.push({
-          key: key,
-          label: ABILITY_NAMES[key],
-          score: match ? match[1] : text,
-          modifier: match && match[2] ? match[2].replace("−", "-") : "",
-          save: ""
-        });
+    var rows = toArray(table.rows);
+    var keys = legacyAbilityKeys(table);
+    if (rows.length !== 2 || keys.length !== 6 || table.querySelector("[rowspan], [colspan], table")) return result;
+    var values = directCells(rows[1], "td");
+    if (values.length !== 6) return result;
+    keys.forEach(function (key, index) {
+      var match = /^(\d+)(?:\s*[(（]\s*([+\-−]?\s*\d+)\s*[)）])?$/.exec(nodeText(values[index]));
+      if (!match) return;
+      result.push({
+        key: key,
+        label: ABILITY_NAMES[key],
+        score: match[1],
+        modifier: normalizeAbilityBonus(match[2]),
+        save: ""
       });
-      return true;
     });
     return result;
   }
 
-  function parseDetails(block, abilityTable) {
+  function parseDetails(block, abilityTable, summaryTable) {
     var details = [];
-    var summaryTable = block.querySelector("table");
-    toArray(block.querySelectorAll("table")).forEach(function (table) {
+    statBlockTables(block).forEach(function (table) {
       if (table === abilityTable || table === summaryTable) return;
-      if (table.querySelector(".c1")) return;
-      toArray(table.querySelectorAll("tr")).forEach(function (row) {
+      toArray(table.rows).forEach(function (row) {
         var cells = directCells(row, "td");
         if (!cells.length) return;
         var item = findLabelValue(cells[0]);
@@ -1217,43 +1239,45 @@
     var headings = toArray(block.querySelectorAll("h6"));
     headings.forEach(function (heading, index) {
       var section = { title: cloneNode(heading), content: [] };
-      var node = heading.nextElementSibling;
+      // Older topics use bare text and <br> between inline labels.
+      var node = heading.nextSibling;
       var nextHeading = headings[index + 1];
       while (node && node !== nextHeading) {
-        if (nodeText(node)) section.content.push(cloneNode(node));
-        node = node.nextElementSibling;
+        if (node.nodeType === 1 || node.nodeType === 3) section.content.push(cloneNode(node));
+        node = node.nextSibling;
       }
       sections.push(section);
     });
     return sections;
   }
 
-  function parseExtras(block, abilityTable, sections) {
+  function parseExtras(block) {
     var firstHeading = block.querySelector("h6");
     var extras = [];
-    var node = block.firstElementChild;
+    var node = block.firstChild;
     while (node && node !== firstHeading) {
-      var isKnown = node.tagName.toLowerCase() === "h5" ||
-        node.classList.contains("sub-line") || node.tagName.toLowerCase() === "table" ||
-        node.tagName.toLowerCase() === "hr" || !nodeText(node);
-      if (!isKnown) {
-        if (node !== abilityTable) extras.push(cloneNode(node));
-      }
-      node = node.nextElementSibling;
+      var tag = node.nodeType === 1 ? node.tagName.toLowerCase() : "";
+      var isKnown = tag === "h5" || tag === "table" || tag === "hr" ||
+        (node.nodeType === 1 && node.classList.contains("sub-line"));
+      if (!isKnown && (node.nodeType === 1 || node.nodeType === 3)) extras.push(cloneNode(node));
+      node = node.nextSibling;
     }
-    return extras;
+    return extras.some(function (extra) { return extra.nodeType === 1 || nodeText(extra); }) ? extras : [];
   }
 
   function parseStatBlock(block) {
     var heading = block.querySelector("h5");
     var subtitle = block.querySelector(".sub-line");
-    var abilityTable = findAbilityTable(block);
-    var abilities = abilityTable ? parseModernAbilities(abilityTable) : parseLegacyAbilities(block);
-    var summary = parseSummary(block);
-    var details = parseDetails(block, abilityTable);
+    var abilitySource = findAbilityTable(block);
+    if (!heading || !nodeText(heading) || !abilitySource) return null;
+    var abilityTable = abilitySource.table;
+    var abilities = abilitySource.format === "modern" ? parseModernAbilities(abilityTable) : parseLegacyAbilities(abilityTable);
+    if (!validAbilities(abilities, abilitySource.format)) return null;
+    var summaryTable = findSummaryTable(block, abilityTable);
+    var summary = parseSummary(summaryTable);
+    var details = parseDetails(block, abilityTable, summaryTable);
     var sections = parseSections(block);
-    var extras = parseExtras(block, abilityTable, sections);
-    if (!heading || !nodeText(heading) || (abilityTable && abilities.length < 6) || (abilities.length < 6 && !summary.length)) return null;
+    var extras = parseExtras(block);
     return {
       name: cloneNode(heading),
       subtitle: subtitle ? cloneNode(subtitle) : null,
@@ -1306,12 +1330,16 @@
       title.appendChild(doc.createTextNode(" "));
       title.appendChild(score);
       item.appendChild(title);
-      var modifier = makeElement(doc, "div", "statblock-responsive__ability-line");
-      modifier.textContent = ability.modifier ? "调整 " + ability.modifier : "调整";
-      item.appendChild(modifier);
-      var save = makeElement(doc, "div", "statblock-responsive__ability-line");
-      save.textContent = ability.save ? "豁免 " + ability.save : "豁免";
-      item.appendChild(save);
+      if (ability.modifier) {
+        var modifier = makeElement(doc, "div", "statblock-responsive__ability-line");
+        modifier.textContent = "调整 " + ability.modifier;
+        item.appendChild(modifier);
+      }
+      if (ability.save) {
+        var save = makeElement(doc, "div", "statblock-responsive__ability-line");
+        save.textContent = "豁免 " + ability.save;
+        item.appendChild(save);
+      }
       grid.appendChild(item);
     });
     root.appendChild(grid);
