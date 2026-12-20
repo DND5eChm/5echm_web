@@ -69,7 +69,7 @@ function search() {
 	for (var i = 1; i < elements.length; i++) {
 		var has_word = false;
 		if (keyword != '') {
-			var content = elements[i].getAttribute("item");
+			var content = elements[i].getAttribute("background");
 			if (content.toLowerCase().indexOf(keyword.toLowerCase()) != -1) {
 				has_word = true
 			}
@@ -227,12 +227,12 @@ function toggleVisibility() {
       <td><b>背景名</b></td>
       <td width=280><b>属性值</b></td>
       <td><b>专长/特性</b></td>
-      <td width=160><b>技能熟练</b></td>
+      <td width=240><b>技能熟练</b></td>
       <td><b>工具熟练</b></td>
       <td width=120><b>来源</b></td>
     </tr>
 
-    <TR tags="力量、体质、魅力 历史、威吓 有工 EFA" item="异种后裔Aberrant Heir">
+    <TR tags="力量、体质、魅力 历史、威吓 有工 EFA" background="异种后裔Aberrant Heir">
 <TD><a href="../%E8%89%BE%E4%BC%AF%E4%BC%A6%EF%BC%9A%E5%A5%87%E6%A2%B0%E9%94%BB%E7%82%89/%E7%AC%AC%E4%BA%8C%E7%AB%A0/%E8%83%8C%E6%99%AF/%E5%BC%82%E7%A7%8D%E5%90%8E%E8%A3%94.htm#Aberrant_Heir">异种后裔Aberrant Heir</a></TD>
 <TD>力量、体质、魅力</TD>
 <TD>异种龙纹</TD>
@@ -240,7 +240,7 @@ function toggleVisibility() {
 <TD>易容工具</TD>
 <TD>EFA</TD>
 </TR>
-<TR tags="感知、智力、魅力 洞悉、宗教 有工 PHB24" item="侍僧Acolyte">
+<TR tags="感知、智力、魅力 洞悉、宗教 有工 PHB24" background="侍僧Acolyte">
 <TD><a href="../%E7%8E%A9%E5%AE%B6%E6%89%8B%E5%86%8C2024/%E8%A7%92%E8%89%B2%E8%B5%B7%E6%BA%90/%E8%83%8C%E6%99%AF/%E4%BE%8D%E5%83%A7.htm#Acolyte">侍僧Acolyte</a></TD>
 <TD>感知、智力、魅力</TD>
 <TD>魔法学徒（牧师）</TD>
@@ -248,7 +248,7 @@ function toggleVisibility() {
 <TD>书法工具</TD>
 <TD>PHB24</TD>
 </TR>
-<TR tags="敏捷、智力、魅力 奥秘、巧手 有工 AU" item="第九翎羽特工Agent of the Ninth Quill">
+<TR tags="敏捷、智力、魅力 奥秘、巧手 有工 AU" background="第九翎羽特工Agent of the Ninth Quill">
 <TD><a href="../%E5%90%AF%E5%B0%81%E5%A5%A5%E7%A7%98/%E7%AC%AC%E4%B8%80%E7%AB%A0/%E8%83%8C%E6%99%AF/%E7%AC%AC%E4%B9%9D%E7%BF%8E%E7%BE%BD%E7%89%B9%E5%B7%A5.htm#Agent_of_the_Ninth_Quill">第九翎羽特工Agent of the Ninth Quill</a></TD>
 <TD>敏捷、智力、魅力</TD>
 <TD>奥法渗透者</TD>
@@ -256,7 +256,7 @@ function toggleVisibility() {
 <TD>盗贼工具</TD>
 <TD>AU</TD>
 </TR>
-<TR tags="敏捷、感知、智力 历史、求生 有工 EFA" item="考古学家Archaeologist">
+<TR tags="敏捷、感知、智力 历史、求生 有工 EFA" background="考古学家Archaeologist">
 <TD><a href="../%E8%89%BE%E4%BC%AF%E4%BC%A6%EF%BC%9A%E5%A5%87%E6%A2%B0%E9%94%BB%E7%82%89/%E7%AC%AC%E4%BA%8C%E7%AB%A0/%E8%83%8C%E6%99%AF/%E8%80%83%E5%8F%A4%E5%AD%A6%E5%AE%B6.htm#Archaeologist">考古学家Archaeologist</a></TD>
 <TD>敏捷、感知、智力</TD>
 <TD>熟习</TD>
@@ -264,7 +264,7 @@ function toggleVisibility() {
 <TD>制图工具</TD>
 <TD>EFA</TD>
 </TR>
-<TR tags="力量、敏捷、智力 调查、游说 有工 PHB24" item="工匠Artisan">
+<TR tags="力量、敏捷、智力 调查、游说 有工 PHB24" background="工匠Artisan">
 <TD><a href="../%E7%8E%A9%E5%AE%B6%E6%89%8B%E5%86%8C2024/%E8%A7%92%E8%89%B2%E8%B5%B7%E6%BA%90/%E8%83%8C%E6%99%AF/%E5%B7%A5%E5%8C%A0.htm#Artisan">工匠Artisan</a></TD>
 <TD>力量、敏捷、智力</TD>
 <TD>巧匠</TD>
@@ -272,7 +272,7 @@ function toggleVisibility() {
 <TD>任意一种工匠工具</TD>
 <TD>PHB24</TD>
 </TR>
-<TR tags="敏捷、感知、魅力 欺瞒、察觉 有工 AU" item="瑰宝秘社间谍Bejeweled Conclave Spy">
+<TR tags="敏捷、感知、魅力 欺瞒、察觉 有工 AU" background="瑰宝秘社间谍Bejeweled Conclave Spy">
 <TD><a href="../%E5%90%AF%E5%B0%81%E5%A5%A5%E7%A7%98/%E7%AC%AC%E4%B8%80%E7%AB%A0/%E8%83%8C%E6%99%AF/%E7%91%B0%E5%AE%9D%E7%A7%98%E7%A4%BE%E9%97%B4%E8%B0%8D.htm#Bejeweled_Conclave_Spy">瑰宝秘社间谍Bejeweled Conclave Spy</a></TD>
 <TD>敏捷、感知、魅力</TD>
 <TD>奥法雄辩家</TD>
@@ -280,7 +280,7 @@ function toggleVisibility() {
 <TD>易容工具</TD>
 <TD>AU</TD>
 </TR>
-<TR tags="敏捷、智力、魅力 欺瞒、游说 有工 ABH" item="狂欢客Carouser">
+<TR tags="敏捷、智力、魅力 欺瞒、游说 有工 ABH" background="狂欢客Carouser">
 <TD><a href="../%E8%A2%AB%E9%81%97%E5%BF%98%E7%9A%84%E5%9B%BD%E5%BA%A6/%E9%98%BF%E6%96%AF%E4%BB%A3%E4%BC%A6/%E8%83%8C%E6%99%AF/%E7%8B%82%E6%AC%A2%E5%AE%A2.htm#Carouser">狂欢客Carouser</a></TD>
 <TD>敏捷、智力、魅力</TD>
 <TD>无休狂宴</TD>
@@ -288,7 +288,7 @@ function toggleVisibility() {
 <TD>任意一种赌具</TD>
 <TD>ABH</TD>
 </TR>
-<TR tags="敏捷、体质、魅力 欺瞒、巧手 有工 PHB24" item="骗子Charlatan">
+<TR tags="敏捷、体质、魅力 欺瞒、巧手 有工 PHB24" background="骗子Charlatan">
 <TD><a href="../%E7%8E%A9%E5%AE%B6%E6%89%8B%E5%86%8C2024/%E8%A7%92%E8%89%B2%E8%B5%B7%E6%BA%90/%E8%83%8C%E6%99%AF/%E9%AA%97%E5%AD%90.htm#Charlatan">骗子Charlatan</a></TD>
 <TD>敏捷、体质、魅力</TD>
 <TD>熟习</TD>
@@ -296,7 +296,7 @@ function toggleVisibility() {
 <TD>文书伪造工具</TD>
 <TD>PHB24</TD>
 </TR>
-<TR tags="力量、敏捷、感知 运动、巧手 有工 FR" item="琼达斯海盗Chondathan Freebooter">
+<TR tags="力量、敏捷、感知 运动、巧手 有工 FR" background="琼达斯海盗Chondathan Freebooter">
 <TD><a href="../%E8%A2%AB%E9%81%97%E5%BF%98%E7%9A%84%E5%9B%BD%E5%BA%A6/%E8%B4%B9%E4%BC%A6%E8%8B%B1%E9%9B%84/%E7%AC%AC%E4%B8%80%E7%AB%A0/%E8%83%8C%E6%99%AF/%E7%90%BC%E8%BE%BE%E6%96%AF%E6%B5%B7%E7%9B%97.htm#Chondathan_Freebooter">琼达斯海盗Chondathan Freebooter</a></TD>
 <TD>力量、敏捷、感知</TD>
 <TD>熟习</TD>
@@ -304,7 +304,7 @@ function toggleVisibility() {
 <TD>织布工具</TD>
 <TD>FR</TD>
 </TR>
-<TR tags="力量、敏捷、体质 运动、求生 有工 AU" item="寰宇黎明实验体Cosmic Dawn Experiment">
+<TR tags="力量、敏捷、体质 运动、求生 有工 AU" background="寰宇黎明实验体Cosmic Dawn Experiment">
 <TD><a href="../%E5%90%AF%E5%B0%81%E5%A5%A5%E7%A7%98/%E7%AC%AC%E4%B8%80%E7%AB%A0/%E8%83%8C%E6%99%AF/%E5%AF%B0%E5%AE%87%E9%BB%8E%E6%98%8E%E5%AE%9E%E9%AA%8C%E4%BD%93.htm#Cosmic_Dawn_Experiment">寰宇黎明实验体Cosmic Dawn Experiment</a></TD>
 <TD>力量、敏捷、体质</TD>
 <TD>万化本质</TD>
@@ -312,7 +312,7 @@ function toggleVisibility() {
 <TD>任意一种工匠工具</TD>
 <TD>AU</TD>
 </TR>
-<TR tags="力量、感知、智力 历史、医药 有工 AU" item="亡陵誓盟新晋者Covenant of the Grave Recruit">
+<TR tags="力量、感知、智力 历史、医药 有工 AU" background="亡陵誓盟新晋者Covenant of the Grave Recruit">
 <TD><a href="../%E5%90%AF%E5%B0%81%E5%A5%A5%E7%A7%98/%E7%AC%AC%E4%B8%80%E7%AB%A0/%E8%83%8C%E6%99%AF/%E4%BA%A1%E9%99%B5%E8%AA%93%E7%9B%9F%E6%96%B0%E6%99%8B%E8%80%85.htm#Covenant_of_the_Grave_Recruit">亡陵誓盟新晋者Covenant of the Grave Recruit</a></TD>
 <TD>力量、感知、智力</TD>
 <TD>奥法殡葬师</TD>
@@ -320,7 +320,7 @@ function toggleVisibility() {
 <TD>草药工具</TD>
 <TD>AU</TD>
 </TR>
-<TR tags="敏捷、体质、智力 巧手、隐匿 有工 PHB24" item="罪犯Criminal">
+<TR tags="敏捷、体质、智力 巧手、隐匿 有工 PHB24" background="罪犯Criminal">
 <TD><a href="../%E7%8E%A9%E5%AE%B6%E6%89%8B%E5%86%8C2024/%E8%A7%92%E8%89%B2%E8%B5%B7%E6%BA%90/%E8%83%8C%E6%99%AF/%E7%BD%AA%E7%8A%AF.htm#Criminal">罪犯Criminal</a></TD>
 <TD>敏捷、体质、智力</TD>
 <TD>警戒</TD>
@@ -328,7 +328,7 @@ function toggleVisibility() {
 <TD>盗贼工具</TD>
 <TD>PHB24</TD>
 </TR>
-<TR tags="力量、体质、智力 运动、自然 有工 AU" item="熔炉追风者Crucible Storm Chaser">
+<TR tags="力量、体质、智力 运动、自然 有工 AU" background="熔炉追风者Crucible Storm Chaser">
 <TD><a href="../%E5%90%AF%E5%B0%81%E5%A5%A5%E7%A7%98/%E7%AC%AC%E4%B8%80%E7%AB%A0/%E8%83%8C%E6%99%AF/%E7%86%94%E7%82%89%E8%BF%BD%E9%A3%8E%E8%80%85.htm#Crucible_Storm_Chaser">熔炉追风者Crucible Storm Chaser</a></TD>
 <TD>力量、体质、智力</TD>
 <TD>奥法超负荷</TD>
@@ -336,7 +336,7 @@ function toggleVisibility() {
 <TD>玻璃匠工具</TD>
 <TD>AU</TD>
 </TR>
-<TR tags="力量、体质、感知 医药、求生 有工 FR" item="死魔法区住民Dead Magic Dweller">
+<TR tags="力量、体质、感知 医药、求生 有工 FR" background="死魔法区住民Dead Magic Dweller">
 <TD><a href="../%E8%A2%AB%E9%81%97%E5%BF%98%E7%9A%84%E5%9B%BD%E5%BA%A6/%E8%B4%B9%E4%BC%A6%E8%8B%B1%E9%9B%84/%E7%AC%AC%E4%B8%80%E7%AB%A0/%E8%83%8C%E6%99%AF/%E6%AD%BB%E9%AD%94%E6%B3%95%E5%8C%BA%E4%BD%8F%E6%B0%91.htm#Dead_Magic_Dweller">死魔法区住民Dead Magic Dweller</a></TD>
 <TD>力量、体质、感知</TD>
 <TD>医疗师</TD>
@@ -344,7 +344,7 @@ function toggleVisibility() {
 <TD>皮匠工具</TD>
 <TD>FR</TD>
 </TR>
-<TR tags="敏捷、体质、智力 欺瞒、隐匿 有工 FR" item="龙巫教信徒Dragon Cultist">
+<TR tags="敏捷、体质、智力 欺瞒、隐匿 有工 FR" background="龙巫教信徒Dragon Cultist">
 <TD><a href="../%E8%A2%AB%E9%81%97%E5%BF%98%E7%9A%84%E5%9B%BD%E5%BA%A6/%E8%B4%B9%E4%BC%A6%E8%8B%B1%E9%9B%84/%E7%AC%AC%E4%B8%80%E7%AB%A0/%E8%83%8C%E6%99%AF/%E9%BE%99%E5%B7%AB%E6%95%99%E4%BF%A1%E5%BE%92.htm#Dragon_Cultist">龙巫教信徒Dragon Cultist</a></TD>
 <TD>敏捷、体质、智力</TD>
 <TD>新晋龙巫教徒</TD>
@@ -352,7 +352,7 @@ function toggleVisibility() {
 <TD>书法工具</TD>
 <TD>FR</TD>
 </TR>
-<TR tags="体质、感知、智力 自然、求生 有工 FR" item="翠绿闲庭庇护者Emerald Enclave Caretaker">
+<TR tags="体质、感知、智力 自然、求生 有工 FR" background="翠绿闲庭庇护者Emerald Enclave Caretaker">
 <TD><a href="../%E8%A2%AB%E9%81%97%E5%BF%98%E7%9A%84%E5%9B%BD%E5%BA%A6/%E8%B4%B9%E4%BC%A6%E8%8B%B1%E9%9B%84/%E7%AC%AC%E4%B8%80%E7%AB%A0/%E8%83%8C%E6%99%AF/%E7%BF%A0%E7%BB%BF%E9%97%B2%E5%BA%AD%E5%BA%87%E6%8A%A4%E8%80%85.htm#Emerald_Enclave_Caretaker">翠绿闲庭庇护者Emerald Enclave Caretaker</a></TD>
 <TD>体质、感知、智力</TD>
 <TD>翠绿闲庭新羽</TD>
@@ -360,7 +360,7 @@ function toggleVisibility() {
 <TD>草药工具</TD>
 <TD>FR</TD>
 </TR>
-<TR tags="力量、敏捷、魅力 特技、表演 有工 PHB24" item="艺人Entertainer">
+<TR tags="力量、敏捷、魅力 特技、表演 有工 PHB24" background="艺人Entertainer">
 <TD><a href="../%E7%8E%A9%E5%AE%B6%E6%89%8B%E5%86%8C2024/%E8%A7%92%E8%89%B2%E8%B5%B7%E6%BA%90/%E8%83%8C%E6%99%AF/%E8%89%BA%E4%BA%BA.htm#Entertainer">艺人Entertainer</a></TD>
 <TD>力量、敏捷、魅力</TD>
 <TD>音乐家</TD>
@@ -368,7 +368,7 @@ function toggleVisibility() {
 <TD>任意一种乐器</TD>
 <TD>PHB24</TD>
 </TR>
-<TR tags="体质、感知、智力 驯兽、奥秘 有工 AU" item="魔宠训练家Familiar Trainer">
+<TR tags="体质、感知、智力 驯兽、奥秘 有工 AU" background="魔宠训练家Familiar Trainer">
 <TD><a href="../%E5%90%AF%E5%B0%81%E5%A5%A5%E7%A7%98/%E7%AC%AC%E4%B8%80%E7%AB%A0/%E8%83%8C%E6%99%AF/%E9%AD%94%E5%AE%A0%E8%AE%AD%E7%BB%83%E5%AE%B6.htm#Familiar_Trainer">魔宠训练家Familiar Trainer</a></TD>
 <TD>体质、感知、智力</TD>
 <TD>魔宠密友</TD>
@@ -376,7 +376,7 @@ function toggleVisibility() {
 <TD>任意一种赌具</TD>
 <TD>AU</TD>
 </TR>
-<TR tags="力量、体质、感知 驯兽、自然 有工 PHB24" item="农民Farmer">
+<TR tags="力量、体质、感知 驯兽、自然 有工 PHB24" background="农民Farmer">
 <TD><a href="../%E7%8E%A9%E5%AE%B6%E6%89%8B%E5%86%8C2024/%E8%A7%92%E8%89%B2%E8%B5%B7%E6%BA%90/%E8%83%8C%E6%99%AF/%E5%86%9C%E6%B0%91.htm#Farmer">农民Farmer</a></TD>
 <TD>力量、体质、感知</TD>
 <TD>健壮</TD>
@@ -384,7 +384,7 @@ function toggleVisibility() {
 <TD>木匠工具</TD>
 <TD>PHB24</TD>
 </TR>
-<TR tags="力量、体质、魅力 威吓、察觉 有工 FR" item="焰拳佣兵Flaming Fist Mercenary">
+<TR tags="力量、体质、魅力 威吓、察觉 有工 FR" background="焰拳佣兵Flaming Fist Mercenary">
 <TD><a href="../%E8%A2%AB%E9%81%97%E5%BF%98%E7%9A%84%E5%9B%BD%E5%BA%A6/%E8%B4%B9%E4%BC%A6%E8%8B%B1%E9%9B%84/%E7%AC%AC%E4%B8%80%E7%AB%A0/%E8%83%8C%E6%99%AF/%E7%84%B0%E6%8B%B3%E4%BD%A3%E5%85%B5.htm#Flaming_Fist_Mercenary">焰拳佣兵Flaming Fist Mercenary</a></TD>
 <TD>力量、体质、魅力</TD>
 <TD>健壮</TD>
@@ -392,7 +392,7 @@ function toggleVisibility() {
 <TD>铁匠工具</TD>
 <TD>FR</TD>
 </TR>
-<TR tags="敏捷、感知、魅力 察觉、游说 有工 FR" item="巨灵接触者Genie Touched">
+<TR tags="敏捷、感知、魅力 察觉、游说 有工 FR" background="巨灵接触者Genie Touched">
 <TD><a href="../%E8%A2%AB%E9%81%97%E5%BF%98%E7%9A%84%E5%9B%BD%E5%BA%A6/%E8%B4%B9%E4%BC%A6%E8%8B%B1%E9%9B%84/%E7%AC%AC%E4%B8%80%E7%AB%A0/%E8%83%8C%E6%99%AF/%E5%B7%A8%E7%81%B5%E6%8E%A5%E8%A7%A6%E8%80%85.htm#Genie_Touched">巨灵接触者Genie Touched</a></TD>
 <TD>敏捷、感知、魅力</TD>
 <TD>魔法学徒（法师）</TD>
@@ -400,7 +400,7 @@ function toggleVisibility() {
 <TD>玻璃匠工具</TD>
 <TD>FR</TD>
 </TR>
-<TR tags="力量、感知、智力 运动、察觉 有工 PHB24" item="警卫Guard">
+<TR tags="力量、感知、智力 运动、察觉 有工 PHB24" background="警卫Guard">
 <TD><a href="../%E7%8E%A9%E5%AE%B6%E6%89%8B%E5%86%8C2024/%E8%A7%92%E8%89%B2%E8%B5%B7%E6%BA%90/%E8%83%8C%E6%99%AF/%E8%AD%A6%E5%8D%AB.htm#Guard">警卫Guard</a></TD>
 <TD>力量、感知、智力</TD>
 <TD>警戒</TD>
@@ -408,7 +408,7 @@ function toggleVisibility() {
 <TD>任意一种赌具</TD>
 <TD>PHB24</TD>
 </TR>
-<TR tags="敏捷、体质、感知 隐匿、求生 有工 PHB24" item="向导Guide">
+<TR tags="敏捷、体质、感知 隐匿、求生 有工 PHB24" background="向导Guide">
 <TD><a href="../%E7%8E%A9%E5%AE%B6%E6%89%8B%E5%86%8C2024/%E8%A7%92%E8%89%B2%E8%B5%B7%E6%BA%90/%E8%83%8C%E6%99%AF/%E5%90%91%E5%AF%BC.htm#Guide">向导Guide</a></TD>
 <TD>敏捷、体质、感知</TD>
 <TD>魔法学徒（德鲁伊）</TD>
@@ -416,7 +416,7 @@ function toggleVisibility() {
 <TD>制图工具</TD>
 <TD>PHB24</TD>
 </TR>
-<TR tags="敏捷、智力、魅力 表演、巧手 有工 FR" item="竖琴手Harper">
+<TR tags="敏捷、智力、魅力 表演、巧手 有工 FR" background="竖琴手Harper">
 <TD><a href="../%E8%A2%AB%E9%81%97%E5%BF%98%E7%9A%84%E5%9B%BD%E5%BA%A6/%E8%B4%B9%E4%BC%A6%E8%8B%B1%E9%9B%84/%E7%AC%AC%E4%B8%80%E7%AB%A0/%E8%83%8C%E6%99%AF/%E7%AB%96%E7%90%B4%E6%89%8B.htm#Harper">竖琴手Harper</a></TD>
 <TD>敏捷、智力、魅力</TD>
 <TD>竖琴手特工</TD>
@@ -424,7 +424,7 @@ function toggleVisibility() {
 <TD>易容工具</TD>
 <TD>FR</TD>
 </TR>
-<TR tags="体质、感知、魅力 奥秘、求生 有工 RHW" item="噩梦缠身者Haunted One">
+<TR tags="体质、感知、魅力 奥秘、求生 有工 RHW" background="噩梦缠身者Haunted One">
 <TD><a href="../%E9%B8%A6%E9%98%81%E9%AD%94%E5%9F%9F%EF%BC%9A%E9%AD%94%E9%9A%9C%E6%B7%B1%E8%97%8F/%E7%AC%AC%E4%B8%80%E7%AB%A0/%E8%83%8C%E6%99%AF/%E5%99%A9%E6%A2%A6%E7%BC%A0%E8%BA%AB%E8%80%85.htm#Haunted_One">噩梦缠身者Haunted One</a></TD>
 <TD>体质、感知、魅力</TD>
 <TD>幸存者/黑暗赠礼（任意）</TD>
@@ -432,7 +432,7 @@ function toggleVisibility() {
 <TD>任意一种赌具</TD>
 <TD>RHW</TD>
 </TR>
-<TR tags="体质、感知、魅力 医药、宗教 有工 PHB24" item="隐士Hermit">
+<TR tags="体质、感知、魅力 医药、宗教 有工 PHB24" background="隐士Hermit">
 <TD><a href="../%E7%8E%A9%E5%AE%B6%E6%89%8B%E5%86%8C2024/%E8%A7%92%E8%89%B2%E8%B5%B7%E6%BA%90/%E8%83%8C%E6%99%AF/%E9%9A%90%E5%A3%AB.htm#Hermit">隐士Hermit</a></TD>
 <TD>体质、感知、魅力</TD>
 <TD>医疗师</TD>
@@ -440,7 +440,7 @@ function toggleVisibility() {
 <TD>草药工具</TD>
 <TD>PHB24</TD>
 </TR>
-<TR tags="敏捷、体质、感知 特技、求生 有工 AU" item="织界者门徒Horizon Weaver Initiate">
+<TR tags="敏捷、体质、感知 特技、求生 有工 AU" background="织界者门徒Horizon Weaver Initiate">
 <TD><a href="../%E5%90%AF%E5%B0%81%E5%A5%A5%E7%A7%98/%E7%AC%AC%E4%B8%80%E7%AB%A0/%E8%83%8C%E6%99%AF/%E7%BB%87%E7%95%8C%E8%80%85%E9%97%A8%E5%BE%92.htm#Horizon_Weaver_Initiate">织界者门徒Horizon Weaver Initiate</a></TD>
 <TD>敏捷、体质、感知</TD>
 <TD>穿界者</TD>
@@ -448,7 +448,7 @@ function toggleVisibility() {
 <TD>织布工具</TD>
 <TD>AU</TD>
 </TR>
-<TR tags="力量、智力、魅力 调查、游说 有工 EFA" item="家族代理人House Agent">
+<TR tags="力量、智力、魅力 调查、游说 有工 EFA" background="家族代理人House Agent">
 <TD><a href="../%E8%89%BE%E4%BC%AF%E4%BC%A6%EF%BC%9A%E5%A5%87%E6%A2%B0%E9%94%BB%E7%82%89/%E7%AC%AC%E4%BA%8C%E7%AB%A0/%E8%83%8C%E6%99%AF/%E5%AE%B6%E6%97%8F%E4%BB%A3%E7%90%86%E4%BA%BA.htm#House_Agent">家族代理人House Agent</a></TD>
 <TD>力量、智力、魅力</TD>
 <TD>幸运</TD>
@@ -456,7 +456,7 @@ function toggleVisibility() {
 <TD>任意一种工匠工具</TD>
 <TD>EFA</TD>
 </TR>
-<TR tags="力量、敏捷、智力 调查、巧手 有工 EFA" item="坎尼斯家族后裔House Cannith Heir">
+<TR tags="力量、敏捷、智力 调查、巧手 有工 EFA" background="坎尼斯家族后裔House Cannith Heir">
 <TD><a href="../%E8%89%BE%E4%BC%AF%E4%BC%A6%EF%BC%9A%E5%A5%87%E6%A2%B0%E9%94%BB%E7%82%89/%E7%AC%AC%E4%BA%8C%E7%AB%A0/%E8%83%8C%E6%99%AF/%E5%9D%8E%E5%B0%BC%E6%96%AF%E5%AE%B6%E6%97%8F%E5%90%8E%E8%A3%94.htm#House_Cannith_Heir">坎尼斯家族后裔House Cannith Heir</a></TD>
 <TD>力量、敏捷、智力</TD>
 <TD>创造龙纹</TD>
@@ -464,7 +464,7 @@ function toggleVisibility() {
 <TD>任意一种工匠工具</TD>
 <TD>EFA</TD>
 </TR>
-<TR tags="力量、体质、感知 洞悉、察觉 有工 EFA" item="邓奈斯家族后裔House Deneith Heir">
+<TR tags="力量、体质、感知 洞悉、察觉 有工 EFA" background="邓奈斯家族后裔House Deneith Heir">
 <TD><a href="../%E8%89%BE%E4%BC%AF%E4%BC%A6%EF%BC%9A%E5%A5%87%E6%A2%B0%E9%94%BB%E7%82%89/%E7%AC%AC%E4%BA%8C%E7%AB%A0/%E8%83%8C%E6%99%AF/%E9%82%93%E5%A5%88%E6%96%AF%E5%AE%B6%E6%97%8F%E5%90%8E%E8%A3%94.htm#House_Deneith_Heir">邓奈斯家族后裔House Deneith Heir</a></TD>
 <TD>力量、体质、感知</TD>
 <TD>哨戒龙纹</TD>
@@ -472,7 +472,7 @@ function toggleVisibility() {
 <TD>任意一种赌具</TD>
 <TD>EFA</TD>
 </TR>
-<TR tags="敏捷、感知、魅力 洞悉、游说 有工 EFA" item="伽兰达家族后裔House Ghallanda Heir">
+<TR tags="敏捷、感知、魅力 洞悉、游说 有工 EFA" background="伽兰达家族后裔House Ghallanda Heir">
 <TD><a href="../%E8%89%BE%E4%BC%AF%E4%BC%A6%EF%BC%9A%E5%A5%87%E6%A2%B0%E9%94%BB%E7%82%89/%E7%AC%AC%E4%BA%8C%E7%AB%A0/%E8%83%8C%E6%99%AF/%E4%BC%BD%E5%85%B0%E8%BE%BE%E5%AE%B6%E6%97%8F%E5%90%8E%E8%A3%94.htm#House_Ghallanda_Heir">伽兰达家族后裔House Ghallanda Heir</a></TD>
 <TD>敏捷、感知、魅力</TD>
 <TD>招待龙纹</TD>
@@ -480,7 +480,7 @@ function toggleVisibility() {
 <TD>厨师工具</TD>
 <TD>EFA</TD>
 </TR>
-<TR tags="敏捷、体质、感知 医药、隐匿 有工 EFA" item="乔拉斯科家族家族后裔House Jorasco Heir">
+<TR tags="敏捷、体质、感知 医药、隐匿 有工 EFA" background="乔拉斯科家族家族后裔House Jorasco Heir">
 <TD><a href="../%E8%89%BE%E4%BC%AF%E4%BC%A6%EF%BC%9A%E5%A5%87%E6%A2%B0%E9%94%BB%E7%82%89/%E7%AC%AC%E4%BA%8C%E7%AB%A0/%E8%83%8C%E6%99%AF/%E4%B9%94%E6%8B%89%E6%96%AF%E7%A7%91%E5%90%8E%E8%A3%94.htm#House_Jorasco_Heir">乔拉斯科家族家族后裔House Jorasco Heir</a></TD>
 <TD>敏捷、体质、感知</TD>
 <TD>医疗龙纹</TD>
@@ -488,7 +488,7 @@ function toggleVisibility() {
 <TD>草药工具</TD>
 <TD>EFA</TD>
 </TR>
-<TR tags="力量、体质、智力 奥秘、调查 有工 EFA" item="昆达拉克家族后裔House Kundarak Heir">
+<TR tags="力量、体质、智力 奥秘、调查 有工 EFA" background="昆达拉克家族后裔House Kundarak Heir">
 <TD><a href="../%E8%89%BE%E4%BC%AF%E4%BC%A6%EF%BC%9A%E5%A5%87%E6%A2%B0%E9%94%BB%E7%82%89/%E7%AC%AC%E4%BA%8C%E7%AB%A0/%E8%83%8C%E6%99%AF/%E6%98%86%E8%BE%BE%E6%8B%89%E5%85%8B%E5%AE%B6%E6%97%8F%E5%90%8E%E8%A3%94.htm#House_Kundarak_Heir">昆达拉克家族后裔House Kundarak Heir</a></TD>
 <TD>力量、体质、智力</TD>
 <TD>守御龙纹</TD>
@@ -496,7 +496,7 @@ function toggleVisibility() {
 <TD>盗贼工具</TD>
 <TD>EFA</TD>
 </TR>
-<TR tags="力量、敏捷、魅力 特技、自然 有工 EFA" item="黎兰达家族后裔House Lyrandar Heir">
+<TR tags="力量、敏捷、魅力 特技、自然 有工 EFA" background="黎兰达家族后裔House Lyrandar Heir">
 <TD><a href="../%E8%89%BE%E4%BC%AF%E4%BC%A6%EF%BC%9A%E5%A5%87%E6%A2%B0%E9%94%BB%E7%82%89/%E7%AC%AC%E4%BA%8C%E7%AB%A0/%E8%83%8C%E6%99%AF/%E9%BB%8E%E5%85%B0%E8%BE%BE%E5%AE%B6%E6%97%8F%E5%90%8E%E8%A3%94.htm#House_Lyrandar_Heir">黎兰达家族后裔House Lyrandar Heir</a></TD>
 <TD>力量、敏捷、魅力</TD>
 <TD>暴风龙纹</TD>
@@ -504,7 +504,7 @@ function toggleVisibility() {
 <TD>领航工具</TD>
 <TD>EFA</TD>
 </TR>
-<TR tags="敏捷、感知、智力 洞悉、调查 有工 EFA" item="梅丹尼家族后裔House Medani Heir">
+<TR tags="敏捷、感知、智力 洞悉、调查 有工 EFA" background="梅丹尼家族后裔House Medani Heir">
 <TD><a href="../%E8%89%BE%E4%BC%AF%E4%BC%A6%EF%BC%9A%E5%A5%87%E6%A2%B0%E9%94%BB%E7%82%89/%E7%AC%AC%E4%BA%8C%E7%AB%A0/%E8%83%8C%E6%99%AF/%E6%A2%85%E4%B8%B9%E5%B0%BC%E5%AE%B6%E6%97%8F%E5%90%8E%E8%A3%94.htm#House_Medani_Heir">梅丹尼家族后裔House Medani Heir</a></TD>
 <TD>敏捷、感知、智力</TD>
 <TD>侦测龙纹</TD>
@@ -512,7 +512,7 @@ function toggleVisibility() {
 <TD>易容工具</TD>
 <TD>EFA</TD>
 </TR>
-<TR tags="敏捷、体质、智力 特技、运动 有工 EFA" item="欧瑞恩家族后裔House Orien Heir">
+<TR tags="敏捷、体质、智力 特技、运动 有工 EFA" background="欧瑞恩家族后裔House Orien Heir">
 <TD><a href="../%E8%89%BE%E4%BC%AF%E4%BC%A6%EF%BC%9A%E5%A5%87%E6%A2%B0%E9%94%BB%E7%82%89/%E7%AC%AC%E4%BA%8C%E7%AB%A0/%E8%83%8C%E6%99%AF/%E6%AC%A7%E7%91%9E%E6%81%A9%E5%AE%B6%E6%97%8F%E5%90%8E%E8%A3%94.htm#House_Orien_Heir">欧瑞恩家族后裔House Orien Heir</a></TD>
 <TD>敏捷、体质、智力</TD>
 <TD>通行龙纹</TD>
@@ -520,7 +520,7 @@ function toggleVisibility() {
 <TD>制图工具</TD>
 <TD>EFA</TD>
 </TR>
-<TR tags="敏捷、感知、魅力 欺瞒、隐匿 有工 EFA" item="费亚兰家族后裔House Phiarlan Heir">
+<TR tags="敏捷、感知、魅力 欺瞒、隐匿 有工 EFA" background="费亚兰家族后裔House Phiarlan Heir">
 <TD><a href="../%E8%89%BE%E4%BC%AF%E4%BC%A6%EF%BC%9A%E5%A5%87%E6%A2%B0%E9%94%BB%E7%82%89/%E7%AC%AC%E4%BA%8C%E7%AB%A0/%E8%83%8C%E6%99%AF/%E8%B4%B9%E4%BA%9A%E5%85%B0%E5%AE%B6%E6%97%8F%E5%90%8E%E8%A3%94.htm#House_Phiarlan_Heir">费亚兰家族后裔House Phiarlan Heir</a></TD>
 <TD>敏捷、感知、魅力</TD>
 <TD>阴影龙纹</TD>
@@ -528,7 +528,7 @@ function toggleVisibility() {
 <TD>易容工具</TD>
 <TD>EFA</TD>
 </TR>
-<TR tags="感知、智力、魅力 历史、察觉 有工 EFA" item="西维斯家族后裔House Sivis Heir">
+<TR tags="感知、智力、魅力 历史、察觉 有工 EFA" background="西维斯家族后裔House Sivis Heir">
 <TD><a href="../%E8%89%BE%E4%BC%AF%E4%BC%A6%EF%BC%9A%E5%A5%87%E6%A2%B0%E9%94%BB%E7%82%89/%E7%AC%AC%E4%BA%8C%E7%AB%A0/%E8%83%8C%E6%99%AF/%E8%A5%BF%E7%BB%B4%E6%96%AF%E5%AE%B6%E6%97%8F%E5%90%8E%E8%A3%94.htm#House_Sivis_Heir">西维斯家族后裔House Sivis Heir</a></TD>
 <TD>感知、智力、魅力</TD>
 <TD>抄录龙纹</TD>
@@ -536,7 +536,7 @@ function toggleVisibility() {
 <TD>书法工具</TD>
 <TD>EFA</TD>
 </TR>
-<TR tags="体质、感知、智力 察觉、求生 有工 EFA" item="撒剌释克家族后裔House Tharashk Heir">
+<TR tags="体质、感知、智力 察觉、求生 有工 EFA" background="撒剌释克家族后裔House Tharashk Heir">
 <TD><a href="../%E8%89%BE%E4%BC%AF%E4%BC%A6%EF%BC%9A%E5%A5%87%E6%A2%B0%E9%94%BB%E7%82%89/%E7%AC%AC%E4%BA%8C%E7%AB%A0/%E8%83%8C%E6%99%AF/%E6%92%92%E5%89%8C%E9%87%8A%E5%85%8B%E5%AE%B6%E6%97%8F%E5%90%8E%E8%A3%94.htm#House_Tharashk_Heir">撒剌释克家族后裔House Tharashk Heir</a></TD>
 <TD>体质、感知、智力</TD>
 <TD>探寻龙纹</TD>
@@ -544,7 +544,7 @@ function toggleVisibility() {
 <TD>任意一种赌具</TD>
 <TD>EFA</TD>
 </TR>
-<TR tags="敏捷、智力、魅力 表演、隐匿 有工 EFA" item="苏兰尼家族后裔House Thuranni Heir">
+<TR tags="敏捷、智力、魅力 表演、隐匿 有工 EFA" background="苏兰尼家族后裔House Thuranni Heir">
 <TD><a href="../%E8%89%BE%E4%BC%AF%E4%BC%A6%EF%BC%9A%E5%A5%87%E6%A2%B0%E9%94%BB%E7%82%89/%E7%AC%AC%E4%BA%8C%E7%AB%A0/%E8%83%8C%E6%99%AF/%E8%8B%8F%E5%85%B0%E5%B0%BC%E5%AE%B6%E6%97%8F%E5%90%8E%E8%A3%94.htm#House_Thuranni_Heir">苏兰尼家族后裔House Thuranni Heir</a></TD>
 <TD>敏捷、智力、魅力</TD>
 <TD>阴影龙纹</TD>
@@ -552,7 +552,7 @@ function toggleVisibility() {
 <TD>任意一种乐器</TD>
 <TD>EFA</TD>
 </TR>
-<TR tags="体质、感知、魅力 驯兽、自然 有工 EFA" item="瓦达利斯家族后裔House Vadalis Heir">
+<TR tags="体质、感知、魅力 驯兽、自然 有工 EFA" background="瓦达利斯家族后裔House Vadalis Heir">
 <TD><a href="../%E8%89%BE%E4%BC%AF%E4%BC%A6%EF%BC%9A%E5%A5%87%E6%A2%B0%E9%94%BB%E7%82%89/%E7%AC%AC%E4%BA%8C%E7%AB%A0/%E8%83%8C%E6%99%AF/%E7%93%A6%E8%BE%BE%E5%88%A9%E6%96%AF%E5%AE%B6%E6%97%8F%E5%90%8E%E8%A3%94.htm#House_Vadalis_Heir">瓦达利斯家族后裔House Vadalis Heir</a></TD>
 <TD>体质、感知、魅力</TD>
 <TD>畜牧龙纹</TD>
@@ -560,7 +560,7 @@ function toggleVisibility() {
 <TD>草药工具</TD>
 <TD>EFA</TD>
 </TR>
-<TR tags="力量、敏捷、体质 驯兽、运动 有工 FR" item="冰上钓客Ice Fisher">
+<TR tags="力量、敏捷、体质 驯兽、运动 有工 FR" background="冰上钓客Ice Fisher">
 <TD><a href="../%E8%A2%AB%E9%81%97%E5%BF%98%E7%9A%84%E5%9B%BD%E5%BA%A6/%E8%B4%B9%E4%BC%A6%E8%8B%B1%E9%9B%84/%E7%AC%AC%E4%B8%80%E7%AB%A0/%E8%83%8C%E6%99%AF/%E5%86%B0%E4%B8%8A%E9%92%93%E5%AE%A2.htm#Ice_Fisher">冰上钓客Ice Fisher</a></TD>
 <TD>力量、敏捷、体质</TD>
 <TD>警戒</TD>
@@ -568,7 +568,7 @@ function toggleVisibility() {
 <TD>木雕工具</TD>
 <TD>FR</TD>
 </TR>
-<TR tags="体质、智力、魅力 洞悉、调查 有工 EFA" item="探事员Inquisitive">
+<TR tags="体质、智力、魅力 洞悉、调查 有工 EFA" background="探事员Inquisitive">
 <TD><a href="../%E8%89%BE%E4%BC%AF%E4%BC%A6%EF%BC%9A%E5%A5%87%E6%A2%B0%E9%94%BB%E7%82%89/%E7%AC%AC%E4%BA%8C%E7%AB%A0/%E8%83%8C%E6%99%AF/%E6%8E%A2%E4%BA%8B%E5%91%98.htm#Inquisitive">探事员Inquisitive</a></TD>
 <TD>体质、智力、魅力</TD>
 <TD>警戒</TD>
@@ -576,7 +576,7 @@ function toggleVisibility() {
 <TD>盗贼工具</TD>
 <TD>EFA</TD>
 </TR>
-<TR tags="感知、智力、魅力 洞悉、调查 有工 RHW" item="调查员Investigator">
+<TR tags="感知、智力、魅力 洞悉、调查 有工 RHW" background="调查员Investigator">
 <TD><a href="../%E9%B8%A6%E9%98%81%E9%AD%94%E5%9F%9F%EF%BC%9A%E9%AD%94%E9%9A%9C%E6%B7%B1%E8%97%8F/%E7%AC%AC%E4%B8%80%E7%AB%A0/%E8%83%8C%E6%99%AF/%E8%B0%83%E6%9F%A5%E5%91%98.htm#Investigator">调查员Investigator</a></TD>
 <TD>感知、智力、魅力</TD>
 <TD>锐眼/黑暗赠礼（任意）</TD>
@@ -584,7 +584,7 @@ function toggleVisibility() {
 <TD>易容工具</TD>
 <TD>RHW</TD>
 </TR>
-<TR tags="力量、感知、智力 运动、医药 有工 FR" item="臂铠骑士Knight of the Gauntlet">
+<TR tags="力量、感知、智力 运动、医药 有工 FR" background="臂铠骑士Knight of the Gauntlet">
 <TD><a href="../%E8%A2%AB%E9%81%97%E5%BF%98%E7%9A%84%E5%9B%BD%E5%BA%A6/%E8%B4%B9%E4%BC%A6%E8%8B%B1%E9%9B%84/%E7%AC%AC%E4%B8%80%E7%AB%A0/%E8%83%8C%E6%99%AF/%E8%87%82%E9%93%A0%E9%AA%91%E5%A3%AB.htm#Knight_of_the_Gauntlet">臂铠骑士Knight of the Gauntlet</a></TD>
 <TD>力量、感知、智力</TD>
 <TD>新锻臂铠</TD>
@@ -592,7 +592,7 @@ function toggleVisibility() {
 <TD>铁匠工具</TD>
 <TD>FR</TD>
 </TR>
-<TR tags="力量、智力、魅力 洞悉、游说 有工 FR" item="领主联盟臣属Lords' Alliance Vassal">
+<TR tags="力量、智力、魅力 洞悉、游说 有工 FR" background="领主联盟臣属Lords' Alliance Vassal">
 <TD><a href="../%E8%A2%AB%E9%81%97%E5%BF%98%E7%9A%84%E5%9B%BD%E5%BA%A6/%E8%B4%B9%E4%BC%A6%E8%8B%B1%E9%9B%84/%E7%AC%AC%E4%B8%80%E7%AB%A0/%E8%83%8C%E6%99%AF/%E9%A2%86%E4%B8%BB%E8%81%94%E7%9B%9F%E8%87%A3%E5%B1%9E.htm#Lords_Alliance_Vassal">领主联盟臣属Lords' Alliance Vassal</a></TD>
 <TD>力量、智力、魅力</TD>
 <TD>领主联盟特工</TD>
@@ -600,7 +600,7 @@ function toggleVisibility() {
 <TD>书法工具</TD>
 <TD>FR</TD>
 </TR>
-<TR tags="力量、体质、感知 运动、自然 有工 LFL" item="洛温专家Lorwyn Expert">
+<TR tags="力量、体质、感知 运动、自然 有工 LFL" background="洛温专家Lorwyn Expert">
 <TD><a href="../%E8%A2%AB%E9%81%97%E5%BF%98%E7%9A%84%E5%9B%BD%E5%BA%A6/%E6%B4%9B%E6%B8%A9%E5%88%9D%E5%85%89/%E8%83%8C%E6%99%AF/%E6%B4%9B%E6%B8%A9%E4%B8%93%E5%AE%B6.htm#Lorwyn_Expert">洛温专家Lorwyn Expert</a></TD>
 <TD>力量、体质、感知</TD>
 <TD>骄阳之子</TD>
@@ -608,7 +608,7 @@ function toggleVisibility() {
 <TD>制图工具</TD>
 <TD>LFL</TD>
 </TR>
-<TR tags="体质、智力、魅力 驯兽、游说 有工 PHB24" item="商人Merchant">
+<TR tags="体质、智力、魅力 驯兽、游说 有工 PHB24" background="商人Merchant">
 <TD><a href="../%E7%8E%A9%E5%AE%B6%E6%89%8B%E5%86%8C2024/%E8%A7%92%E8%89%B2%E8%B5%B7%E6%BA%90/%E8%83%8C%E6%99%AF/%E5%95%86%E4%BA%BA.htm#Merchant">商人Merchant</a></TD>
 <TD>体质、智力、魅力</TD>
 <TD>幸运</TD>
@@ -616,7 +616,7 @@ function toggleVisibility() {
 <TD>领航工具</TD>
 <TD>PHB24</TD>
 </TR>
-<TR tags="敏捷、体质、感知 隐匿、求生 有工 RHW" item="迷雾漫游者Mist Wanderer">
+<TR tags="敏捷、体质、感知 隐匿、求生 有工 RHW" background="迷雾漫游者Mist Wanderer">
 <TD><a href="../%E9%B8%A6%E9%98%81%E9%AD%94%E5%9F%9F%EF%BC%9A%E9%AD%94%E9%9A%9C%E6%B7%B1%E8%97%8F/%E7%AC%AC%E4%B8%80%E7%AB%A0/%E8%83%8C%E6%99%AF/%E8%BF%B7%E9%9B%BE%E6%BC%AB%E6%B8%B8%E8%80%85.htm#Mist_Wanderer">迷雾漫游者Mist Wanderer</a></TD>
 <TD>敏捷、体质、感知</TD>
 <TD>黑暗赠礼（任意）</TD>
@@ -624,7 +624,7 @@ function toggleVisibility() {
 <TD>任意一种工匠工具</TD>
 <TD>RHW</TD>
 </TR>
-<TR tags="体质、感知、魅力 自然、表演 有工 FR" item="月井朝圣者Moonwell Pilgrim">
+<TR tags="体质、感知、魅力 自然、表演 有工 FR" background="月井朝圣者Moonwell Pilgrim">
 <TD><a href="../%E8%A2%AB%E9%81%97%E5%BF%98%E7%9A%84%E5%9B%BD%E5%BA%A6/%E8%B4%B9%E4%BC%A6%E8%8B%B1%E9%9B%84/%E7%AC%AC%E4%B8%80%E7%AB%A0/%E8%83%8C%E6%99%AF/%E6%9C%88%E4%BA%95%E6%9C%9D%E5%9C%A3%E8%80%85.htm#Moonwell_Pilgrim">月井朝圣者Moonwell Pilgrim</a></TD>
 <TD>体质、感知、魅力</TD>
 <TD>魔法学徒（德鲁伊）</TD>
@@ -632,7 +632,7 @@ function toggleVisibility() {
 <TD>画家工具</TD>
 <TD>FR</TD>
 </TR>
-<TR tags="敏捷、体质、智力 调查、宗教 有工 FR" item="穆尔霍兰德盗墓者Mulhorandi Tomb Raider">
+<TR tags="敏捷、体质、智力 调查、宗教 有工 FR" background="穆尔霍兰德盗墓者Mulhorandi Tomb Raider">
 <TD><a href="../%E8%A2%AB%E9%81%97%E5%BF%98%E7%9A%84%E5%9B%BD%E5%BA%A6/%E8%B4%B9%E4%BC%A6%E8%8B%B1%E9%9B%84/%E7%AC%AC%E4%B8%80%E7%AB%A0/%E8%83%8C%E6%99%AF/%E7%A9%86%E5%B0%94%E9%9C%8D%E5%85%B0%E5%BE%B7%E7%9B%97%E5%A2%93%E8%80%85.htm#Mulhorandi_Tomb_Raider">穆尔霍兰德盗墓者Mulhorandi Tomb Raider</a></TD>
 <TD>敏捷、体质、智力</TD>
 <TD>幸运</TD>
@@ -640,7 +640,7 @@ function toggleVisibility() {
 <TD>石匠工具</TD>
 <TD>FR</TD>
 </TR>
-<TR tags="感知、智力、魅力 奥秘、历史 有工 FR" item="迷锁守卫者Mythalkeeper">
+<TR tags="感知、智力、魅力 奥秘、历史 有工 FR" background="迷锁守卫者Mythalkeeper">
 <TD><a href="../%E8%A2%AB%E9%81%97%E5%BF%98%E7%9A%84%E5%9B%BD%E5%BA%A6/%E8%B4%B9%E4%BC%A6%E8%8B%B1%E9%9B%84/%E7%AC%AC%E4%B8%80%E7%AB%A0/%E8%83%8C%E6%99%AF/%E8%BF%B7%E9%94%81%E5%AE%88%E5%8D%AB%E8%80%85.htm#Mythalkeeper">迷锁守卫者Mythalkeeper</a></TD>
 <TD>感知、智力、魅力</TD>
 <TD>巧匠</TD>
@@ -648,7 +648,7 @@ function toggleVisibility() {
 <TD>珠宝匠工具</TD>
 <TD>FR</TD>
 </TR>
-<TR tags="力量、智力、魅力 历史、游说 有工 PHB24" item="贵族Noble">
+<TR tags="力量、智力、魅力 历史、游说 有工 PHB24" background="贵族Noble">
 <TD><a href="../%E7%8E%A9%E5%AE%B6%E6%89%8B%E5%86%8C2024/%E8%A7%92%E8%89%B2%E8%B5%B7%E6%BA%90/%E8%83%8C%E6%99%AF/%E8%B4%B5%E6%97%8F.htm#Noble">贵族Noble</a></TD>
 <TD>力量、智力、魅力</TD>
 <TD>熟习</TD>
@@ -656,7 +656,7 @@ function toggleVisibility() {
 <TD>任意一种赌具</TD>
 <TD>PHB24</TD>
 </TR>
-<TR tags="敏捷、体质、魅力 欺瞒、表演 有工 AU" item="幻影马戏团艺人Phantasmic Circus Trouper">
+<TR tags="敏捷、体质、魅力 欺瞒、表演 有工 AU" background="幻影马戏团艺人Phantasmic Circus Trouper">
 <TD><a href="../%E5%90%AF%E5%B0%81%E5%A5%A5%E7%A7%98/%E7%AC%AC%E4%B8%80%E7%AB%A0/%E8%83%8C%E6%99%AF/%E5%B9%BB%E5%BD%B1%E9%A9%AC%E6%88%8F%E5%9B%A2%E8%89%BA%E4%BA%BA.htm#Phantasmic_Circus_Trouper">幻影马戏团艺人Phantasmic Circus Trouper</a></TD>
 <TD>敏捷、体质、魅力</TD>
 <TD>奥法艺术家</TD>
@@ -664,7 +664,7 @@ function toggleVisibility() {
 <TD>易容工具</TD>
 <TD>AU</TD>
 </TR>
-<TR tags="力量、感知、魅力 驯兽、洞悉 有工 FR" item="紫龙骑士侍从Purple Dragon Squire">
+<TR tags="力量、感知、魅力 驯兽、洞悉 有工 FR" background="紫龙骑士侍从Purple Dragon Squire">
 <TD><a href="../%E8%A2%AB%E9%81%97%E5%BF%98%E7%9A%84%E5%9B%BD%E5%BA%A6/%E8%B4%B9%E4%BC%A6%E8%8B%B1%E9%9B%84/%E7%AC%AC%E4%B8%80%E7%AB%A0/%E8%83%8C%E6%99%AF/%E7%B4%AB%E9%BE%99%E9%AA%91%E5%A3%AB%E4%BE%8D%E4%BB%8E.htm#Purple_Dragon_Squire">紫龙骑士侍从Purple Dragon Squire</a></TD>
 <TD>力量、感知、魅力</TD>
 <TD>紫龙新兵</TD>
@@ -672,7 +672,7 @@ function toggleVisibility() {
 <TD>领航工具</TD>
 <TD>FR</TD>
 </TR>
-<TR tags="力量、体质、魅力 威吓、察觉 有工 FR" item="莱瑟曼流浪者Rashemi Wanderer">
+<TR tags="力量、体质、魅力 威吓、察觉 有工 FR" background="莱瑟曼流浪者Rashemi Wanderer">
 <TD><a href="../%E8%A2%AB%E9%81%97%E5%BF%98%E7%9A%84%E5%9B%BD%E5%BA%A6/%E8%B4%B9%E4%BC%A6%E8%8B%B1%E9%9B%84/%E7%AC%AC%E4%B8%80%E7%AB%A0/%E8%83%8C%E6%99%AF/%E8%8E%B1%E7%91%9F%E6%9B%BC%E6%B5%81%E6%B5%AA%E8%80%85.htm#Rashemi_Wanderer">莱瑟曼流浪者Rashemi Wanderer</a></TD>
 <TD>力量、体质、魅力</TD>
 <TD>健壮</TD>
@@ -680,7 +680,7 @@ function toggleVisibility() {
 <TD>制图工具</TD>
 <TD>FR</TD>
 </TR>
-<TR tags="体质、感知、智力 奥秘、历史 有工 PHB24" item="智者Sage">
+<TR tags="体质、感知、智力 奥秘、历史 有工 PHB24" background="智者Sage">
 <TD><a href="../%E7%8E%A9%E5%AE%B6%E6%89%8B%E5%86%8C2024/%E8%A7%92%E8%89%B2%E8%B5%B7%E6%BA%90/%E8%83%8C%E6%99%AF/%E6%99%BA%E8%80%85.htm#Sage">智者Sage</a></TD>
 <TD>体质、感知、智力</TD>
 <TD>魔法学徒（法师）</TD>
@@ -688,7 +688,7 @@ function toggleVisibility() {
 <TD>书法工具</TD>
 <TD>PHB24</TD>
 </TR>
-<TR tags="力量、敏捷、感知 特技、察觉 有工 PHB24" item="水手Sailor">
+<TR tags="力量、敏捷、感知 特技、察觉 有工 PHB24" background="水手Sailor">
 <TD><a href="../%E7%8E%A9%E5%AE%B6%E6%89%8B%E5%86%8C2024/%E8%A7%92%E8%89%B2%E8%B5%B7%E6%BA%90/%E8%83%8C%E6%99%AF/%E6%B0%B4%E6%89%8B.htm#Sailor">水手Sailor</a></TD>
 <TD>力量、敏捷、感知</TD>
 <TD>酒馆斗殴者</TD>
@@ -696,7 +696,7 @@ function toggleVisibility() {
 <TD>领航工具</TD>
 <TD>PHB24</TD>
 </TR>
-<TR tags="敏捷、感知、智力 调查、察觉 有工 PHB24" item="抄写员Scribe">
+<TR tags="敏捷、感知、智力 调查、察觉 有工 PHB24" background="抄写员Scribe">
 <TD><a href="../%E7%8E%A9%E5%AE%B6%E6%89%8B%E5%86%8C2024/%E8%A7%92%E8%89%B2%E8%B5%B7%E6%BA%90/%E8%83%8C%E6%99%AF/%E6%8A%84%E5%86%99%E5%91%98.htm#Scribe">抄写员Scribe</a></TD>
 <TD>敏捷、感知、智力</TD>
 <TD>熟习</TD>
@@ -704,7 +704,7 @@ function toggleVisibility() {
 <TD>书法工具</TD>
 <TD>PHB24</TD>
 </TR>
-<TR tags="感知、智力、魅力 历史、洞悉 有工 AU" item="先知学徒Seer Apprentice">
+<TR tags="感知、智力、魅力 历史、洞悉 有工 AU" background="先知学徒Seer Apprentice">
 <TD><a href="../%E5%90%AF%E5%B0%81%E5%A5%A5%E7%A7%98/%E7%AC%AC%E4%B8%80%E7%AB%A0/%E8%83%8C%E6%99%AF/%E5%85%88%E7%9F%A5%E5%AD%A6%E5%BE%92.htm#Seer_Apprentice">先知学徒Seer Apprentice</a></TD>
 <TD>感知、智力、魅力</TD>
 <TD>奥法预言家</TD>
@@ -712,7 +712,7 @@ function toggleVisibility() {
 <TD>领航工具</TD>
 <TD>AU</TD>
 </TR>
-<TR tags="敏捷、智力、魅力 特技、隐匿 有工 FR" item="影宗流亡者Shadowmasters Exile">
+<TR tags="敏捷、智力、魅力 特技、隐匿 有工 FR" background="影宗流亡者Shadowmasters Exile">
 <TD><a href="../%E8%A2%AB%E9%81%97%E5%BF%98%E7%9A%84%E5%9B%BD%E5%BA%A6/%E8%B4%B9%E4%BC%A6%E8%8B%B1%E9%9B%84/%E7%AC%AC%E4%B8%80%E7%AB%A0/%E8%83%8C%E6%99%AF/%E5%BD%B1%E5%AE%97%E6%B5%81%E4%BA%A1%E8%80%85.htm#Shadowmasters_Exile">影宗流亡者Shadowmasters Exile</a></TD>
 <TD>敏捷、智力、魅力</TD>
 <TD>凶蛮打手</TD>
@@ -720,7 +720,7 @@ function toggleVisibility() {
 <TD>盗贼工具</TD>
 <TD>FR</TD>
 </TR>
-<TR tags="敏捷、智力、魅力 特技、欺瞒 有工 LFL" item="影原专家Shadowmoor Expert">
+<TR tags="敏捷、智力、魅力 特技、欺瞒 有工 LFL" background="影原专家Shadowmoor Expert">
 <TD><a href="../%E8%A2%AB%E9%81%97%E5%BF%98%E7%9A%84%E5%9B%BD%E5%BA%A6/%E6%B4%9B%E6%B8%A9%E5%88%9D%E5%85%89/%E8%83%8C%E6%99%AF/%E5%BD%B1%E5%8E%9F%E4%B8%93%E5%AE%B6.htm#Shadowmoor_Expert">影原专家Shadowmoor Expert</a></TD>
 <TD>敏捷、智力、魅力</TD>
 <TD>影原咒者</TD>
@@ -728,7 +728,7 @@ function toggleVisibility() {
 <TD>玻璃匠工具</TD>
 <TD>LFL</TD>
 </TR>
-<TR tags="力量、敏捷、体质 运动、威吓 有工 PHB24" item="士兵Soldier">
+<TR tags="力量、敏捷、体质 运动、威吓 有工 PHB24" background="士兵Soldier">
 <TD><a href="../%E7%8E%A9%E5%AE%B6%E6%89%8B%E5%86%8C2024/%E8%A7%92%E8%89%B2%E8%B5%B7%E6%BA%90/%E8%83%8C%E6%99%AF/%E5%A3%AB%E5%85%B5.htm#Soldier">士兵Soldier</a></TD>
 <TD>力量、敏捷、体质</TD>
 <TD>凶蛮打手</TD>
@@ -736,7 +736,7 @@ function toggleVisibility() {
 <TD>任意一种赌具</TD>
 <TD>PHB24</TD>
 </TR>
-<TR tags="体质、智力、魅力 奥秘、察觉 有工 FR" item="咒火学徒Spellfire Initiate">
+<TR tags="体质、智力、魅力 奥秘、察觉 有工 FR" background="咒火学徒Spellfire Initiate">
 <TD><a href="../%E8%A2%AB%E9%81%97%E5%BF%98%E7%9A%84%E5%9B%BD%E5%BA%A6/%E8%B4%B9%E4%BC%A6%E8%8B%B1%E9%9B%84/%E7%AC%AC%E4%B8%80%E7%AB%A0/%E8%83%8C%E6%99%AF/%E5%92%92%E7%81%AB%E5%AD%A6%E5%BE%92.htm#Spellfire_Initiate">咒火学徒Spellfire Initiate</a></TD>
 <TD>体质、智力、魅力</TD>
 <TD>咒火火花</TD>
@@ -744,7 +744,7 @@ function toggleVisibility() {
 <TD>任意一种赌具</TD>
 <TD>FR</TD>
 </TR>
-<TR tags="体质、感知、智力 洞悉、宗教 有工 RHW" item="降灵师Spirit Medium">
+<TR tags="体质、感知、智力 洞悉、宗教 有工 RHW" background="降灵师Spirit Medium">
 <TD><a href="../%E9%B8%A6%E9%98%81%E9%AD%94%E5%9F%9F%EF%BC%9A%E9%AD%94%E9%9A%9C%E6%B7%B1%E8%97%8F/%E7%AC%AC%E4%B8%80%E7%AB%A0/%E8%83%8C%E6%99%AF/%E9%99%8D%E7%81%B5%E5%B8%88.htm#Spirit_Medium">降灵师Spirit Medium</a></TD>
 <TD>体质、感知、智力</TD>
 <TD>黑暗赠礼（任意）</TD>
@@ -752,7 +752,7 @@ function toggleVisibility() {
 <TD>任意一种赌具</TD>
 <TD>RHW</TD>
 </TR>
-<TR tags="力量、体质、魅力 游说、隐匿 有工 ABH" item="吸血鬼皈依者Vampire Devotee">
+<TR tags="力量、体质、魅力 游说、隐匿 有工 ABH" background="吸血鬼皈依者Vampire Devotee">
 <TD><a href="../%E8%A2%AB%E9%81%97%E5%BF%98%E7%9A%84%E5%9B%BD%E5%BA%A6/%E9%98%BF%E6%96%AF%E4%BB%A3%E4%BC%A6/%E8%83%8C%E6%99%AF/%E5%90%B8%E8%A1%80%E9%AC%BC%E7%9A%88%E4%BE%9D%E8%80%85.htm#Vampire_Devotee">吸血鬼皈依者Vampire Devotee</a></TD>
 <TD>力量、体质、魅力</TD>
 <TD>吸血鬼玩物</TD>
@@ -760,7 +760,7 @@ function toggleVisibility() {
 <TD>厨师工具</TD>
 <TD>ABH</TD>
 </TR>
-<TR tags="敏捷、体质、感知 洞悉、宗教 有工 ABH" item="吸血鬼幸存者Vampire Survivor">
+<TR tags="敏捷、体质、感知 洞悉、宗教 有工 ABH" background="吸血鬼幸存者Vampire Survivor">
 <TD><a href="../%E8%A2%AB%E9%81%97%E5%BF%98%E7%9A%84%E5%9B%BD%E5%BA%A6/%E9%98%BF%E6%96%AF%E4%BB%A3%E4%BC%A6/%E8%83%8C%E6%99%AF/%E5%90%B8%E8%A1%80%E9%AC%BC%E5%B9%B8%E5%AD%98%E8%80%85.htm#Vampire_Survivor">吸血鬼幸存者Vampire Survivor</a></TD>
 <TD>敏捷、体质、感知</TD>
 <TD>吸血鬼猎人</TD>
@@ -768,7 +768,7 @@ function toggleVisibility() {
 <TD>木雕工具</TD>
 <TD>ABH</TD>
 </TR>
-<TR tags="体质、感知、魅力 洞悉、医药 有工 AU" item="庇护之手受护者Ward of the Sheltering Hands">
+<TR tags="体质、感知、魅力 洞悉、医药 有工 AU" background="庇护之手受护者Ward of the Sheltering Hands">
 <TD><a href="../%E5%90%AF%E5%B0%81%E5%A5%A5%E7%A7%98/%E7%AC%AC%E4%B8%80%E7%AB%A0/%E8%83%8C%E6%99%AF/%E5%BA%87%E6%8A%A4%E4%B9%8B%E6%89%8B%E5%8F%97%E6%8A%A4%E8%80%85.htm#Ward_of_the_Sheltering_Hands">庇护之手受护者Ward of the Sheltering Hands</a></TD>
 <TD>体质、感知、魅力</TD>
 <TD>奥法护佑者</TD>
@@ -776,7 +776,7 @@ function toggleVisibility() {
 <TD>厨师工具</TD>
 <TD>AU</TD>
 </TR>
-<TR tags="敏捷、感知、魅力 洞悉、隐匿 有工 PHB24" item="流浪者Wayfarer">
+<TR tags="敏捷、感知、魅力 洞悉、隐匿 有工 PHB24" background="流浪者Wayfarer">
 <TD><a href="../%E7%8E%A9%E5%AE%B6%E6%89%8B%E5%86%8C2024/%E8%A7%92%E8%89%B2%E8%B5%B7%E6%BA%90/%E8%83%8C%E6%99%AF/%E6%B5%81%E6%B5%AA%E8%80%85.htm#Wayfarer">流浪者Wayfarer</a></TD>
 <TD>敏捷、感知、魅力</TD>
 <TD>幸运</TD>
@@ -784,7 +784,7 @@ function toggleVisibility() {
 <TD>盗贼工具</TD>
 <TD>PHB24</TD>
 </TR>
-<TR tags="力量、敏捷、魅力 威吓、察觉 有工 FR" item="散塔林会佣兵Zhentarim Mercenary">
+<TR tags="力量、敏捷、魅力 威吓、察觉 有工 FR" background="散塔林会佣兵Zhentarim Mercenary">
 <TD><a href="../%E8%A2%AB%E9%81%97%E5%BF%98%E7%9A%84%E5%9B%BD%E5%BA%A6/%E8%B4%B9%E4%BC%A6%E8%8B%B1%E9%9B%84/%E7%AC%AC%E4%B8%80%E7%AB%A0/%E8%83%8C%E6%99%AF/%E6%95%A3%E5%A1%94%E6%9E%97%E4%BC%9A%E4%BD%A3%E5%85%B5.htm#Zhentarim_Mercenary">散塔林会佣兵Zhentarim Mercenary</a></TD>
 <TD>力量、敏捷、魅力</TD>
 <TD>散塔林会暴徒</TD>
