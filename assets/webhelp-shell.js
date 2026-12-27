@@ -57,7 +57,10 @@
   var preferredNavigationNode = -1;
   var lastTrackedPage = "";
   var bookCatalog = Array.isArray(window.WebHelpBookCatalog) ? window.WebHelpBookCatalog : [];
+  var shelfRecords = [];
+  var indexedContents = new WeakSet();
   var selectedBookKey = "";
+  var lookup = null;
 
   function readStorage(key) {
     try {
@@ -144,7 +147,11 @@
     if (!relativePath || mode === "none") return;
     try {
       var target = new URL(window.location.href);
-      target.searchParams.set("page", decodeURIComponent(relativePath));
+      var hash = contentFrame.contentWindow.location.hash;
+      var page = decodeURIComponent(relativePath + hash);
+      if (target.searchParams.get("page") === page) return;
+      if (target.hash.startsWith("#quote=")) target.hash = "";
+      target.searchParams.set("page", page);
       if (mode === "push") {
         window.history.pushState({ page: relativePath }, "", target.href);
       } else {
@@ -165,8 +172,34 @@
   }
 
   function topicUrl(value) {
-    var path = canonicalTopicPath(value);
-    return path ? "topics/" + path : "";
+    var index = value.indexOf("#");
+    var path = canonicalTopicPath(index < 0 ? value : value.slice(0, index));
+    return path ? "topics/" + path + (index < 0 ? "" : value.slice(index)) : "";
+  }
+
+  function openEntry(page, restoring) {
+    var path = topicUrl(page);
+    if (!path) return;
+    var url = new URL(path, window.location.href);
+    if (!restoring && page !== getQueryPage()) {
+      var target = new URL(window.location.href);
+      target.searchParams.set("page", page);
+      if (target.hash.startsWith("#quote=")) target.hash = "";
+      window.history.pushState({ page: page }, "", target.href);
+    }
+    closeDrawer();
+    // The shell owns this history entry, so do not also push an iframe entry.
+    try {
+      var view = contentFrame.contentWindow;
+      if (view.location.href === url.href) {
+        var anchor = view.document.getElementById(decodeURIComponent(url.hash.slice(1)));
+        if (anchor) anchor.scrollIntoView();
+      } else {
+        view.location.replace(url.href);
+      }
+    } catch (error) {
+      contentFrame.src = url.href;
+    }
   }
 
   function navigate(url, options) {
@@ -493,6 +526,7 @@
     }
     if (doc.documentElement.getAttribute("data-shell-events") !== "true") {
       doc.documentElement.setAttribute("data-shell-events", "true");
+      doc.addEventListener("keydown", searchShortcut);
       doc.addEventListener("click", function (event) {
         var link = event.target.closest ? event.target.closest('a[target="content"], .result-item') : null;
         if (link && isMobile()) window.setTimeout(closeDrawer, 30);
@@ -536,7 +570,7 @@
     var heading = createHomeElement(doc, "div", "webhelp-bookshelf-heading");
     var title = createHomeElement(doc, "h2", "webhelp-bookshelf-title", "书架");
     title.id = "webhelpBookshelfTitle";
-    var copy = createHomeElement(doc, "p", "webhelp-bookshelf-copy", "按出版先后排列；书脊越高，站内收录条目越多。选择书籍可查看其目录。");
+    var copy = createHomeElement(doc, "p", "webhelp-bookshelf-copy", "书脊越高，站内收录条目越多。选择书籍可查看其目录。");
     heading.appendChild(title);
     heading.appendChild(copy);
 
@@ -564,6 +598,7 @@
   function currentContentsApi() {
     if (currentView !== "contents") return null;
     try {
+      if (!navFrame.contentDocument || navFrame.contentDocument.readyState === "loading") return null;
       return navFrame.contentWindow.WebHelpContents || null;
     } catch (error) {
       return null;
@@ -577,7 +612,33 @@
   }
 
   function bookByKey(key) {
+    var record = shelfRecords.find(function (entry) { return entry.book.key === key; });
+    if (record) return record.book;
     return bookCatalog.find(function (book) { return book.key === key; }) || null;
+  }
+
+  function availableBooks(api) {
+    if (!api || indexedContents.has(api)) return shelfRecords;
+    var books = bookCatalog.slice();
+    (window.WebHelpBookCollections || []).forEach(function (collection) {
+      var parent = api.getBookOutline(collection);
+      if (!parent) return;
+      parent.children.forEach(function (child) {
+        if (child.id === parent.id) return;
+        books.push({
+          key: collection.section + "-" + child.id,
+          nodeId: child.id,
+          title: child.title.replace(/\*|new!/ig, "").trim(),
+          section: collection.section,
+          abbreviation: collection.abbreviation
+        });
+      });
+    });
+    shelfRecords = books.map(function (book) {
+      return { book: book, outline: outlineForBook(api, book) };
+    }).filter(function (record) { return record.outline; });
+    indexedContents.add(api);
+    return shelfRecords;
   }
 
   function outlineForBook(api, book, seen) {
@@ -625,11 +686,6 @@
     header.appendChild(meta);
     detail.appendChild(header);
 
-    if (outline.missing) {
-      detail.appendChild(createHomeElement(doc, "p", "webhelp-book-detail-empty", "这本书已列入书目，但当前站点尚未收录可跳转的独立目录。"));
-      return;
-    }
-
     if (!outline.children.length) {
       detail.appendChild(createHomeElement(doc, "p", "webhelp-book-detail-empty", "这本书目前没有可直接跳转的二级目录。"));
       return;
@@ -668,9 +724,7 @@
     if (casesElement.contains(detail)) bookshelf.appendChild(detail);
 
     var api = currentContentsApi();
-    var records = bookCatalog.map(function (book) {
-      return { book: book, outline: outlineForBook(api, book) };
-    });
+    var records = availableBooks(api);
     var maximum = records.reduce(function (value, record) {
       return Math.max(value, record.outline ? record.outline.count : 0);
     }, 0);
@@ -681,7 +735,9 @@
       { key: "official", title: "规则扩展", description: "官方规则补充", compact: true },
       { key: "setting", title: "战役设定", description: "官方世界与设定集" },
       { key: "partner", title: "合作内容", description: "第三方与合作出版物" },
-      { key: "other", title: "其他出版物", description: "站内收录的其他实体出版资源" }
+      { key: "other", title: "其他出版物", description: "其他资源与杂项出版物" },
+      { key: "adventure", title: "模组相关", description: "纸质与电子出版物，不含具体模组内容" },
+      { key: "digital", title: "电子资源", description: "电子出版物与系列分册" }
     ];
 
     casesElement.textContent = "";
@@ -708,7 +764,6 @@
         var book = record.book;
         var count = record.outline ? record.outline.count : 0;
         var button = createHomeElement(doc, "button", "webhelp-book webhelp-book-tone-" + bookshelfTone(book.key));
-        if (api && !record.outline) button.classList.add("webhelp-book-unavailable");
         button.type = "button";
         button.setAttribute("aria-pressed", String(selectedBookKey === book.key));
         button.setAttribute("data-book-key", book.key);
@@ -716,12 +771,14 @@
         button.title = book.title + "（" + book.abbreviation + "），收录 " + count + " 项";
 
         var name = createHomeElement(doc, "span", "webhelp-book-name", book.title);
-        var abbreviation = createHomeElement(doc, "span", "webhelp-book-abbreviation", book.abbreviation);
+        var abbreviation = createHomeElement(doc, "span", "webhelp-book-abbreviation");
+        var parts = book.abbreviation.split(":");
+        abbreviation.append(parts[0]);
+        if (parts.length > 1) abbreviation.append(":", doc.createElement("wbr"), parts.slice(1).join(":"));
         button.appendChild(name);
         button.appendChild(abbreviation);
         button.addEventListener("click", function () {
           selectedBookKey = book.key;
-          renderHomeBookshelf();
           focusSelectedBook();
         });
         caseElement.appendChild(button);
@@ -730,17 +787,19 @@
       (group.compact ? compactTier : casesElement).appendChild(groupElement);
     });
 
-    if (!api) {
-      status.textContent = "选择书籍后将切换到目录并载入章节。";
-      status.hidden = false;
-    } else {
-      var availableCount = records.filter(function (record) { return Boolean(record.outline); }).length;
-      status.textContent = "书目共 " + records.length + " 本，当前站点已匹配 " + availableCount + " 本。";
-      status.hidden = availableCount === records.length;
+    status.hidden = records.length > 0;
+    if (!records.length) {
+      status.textContent = api ? "当前目录暂无可用书籍。" : "正在读取站内藏书……";
+      if (currentView !== "contents") {
+        var load = createHomeElement(doc, "button", "webhelp-book-chapter", "载入书架");
+        load.type = "button";
+        load.addEventListener("click", function () { setView("contents", { persist: true }); });
+        status.replaceChildren(load);
+      }
     }
 
-    var selected = records.find(function (record) { return record.book.key === selectedBookKey; });
-    var selectedOutline = selected && (selected.outline || { count: 0, children: [], missing: true });
+    var selected = api && records.find(function (record) { return record.book.key === selectedBookKey; });
+    var selectedOutline = selected && selected.outline;
     if (selected) {
       var selectedGroup = casesElement.querySelector(".webhelp-bookshelf-group-" + selected.book.section);
       if (/^(core|legacy|official)$/.test(selected.book.section)) {
@@ -753,6 +812,8 @@
   }
 
   function focusSelectedBook() {
+    var api = currentContentsApi();
+    availableBooks(api);
     var book = bookByKey(selectedBookKey);
     if (!book) return;
     if (isMobile()) openDrawer();
@@ -761,7 +822,6 @@
       setView("contents", { persist: true });
       return;
     }
-    var api = currentContentsApi();
     if (!api) return;
     var outline = api.focusBook(book);
     if (!outline && book.memberKeys) {
@@ -859,6 +919,15 @@
     if (!doc || !doc.documentElement || !doc.body) return;
     applyDocumentPreferences(doc, "topic");
     enhanceHomePage(doc);
+    if (!doc.documentElement.hasAttribute("data-shell-events")) {
+      doc.documentElement.setAttribute("data-shell-events", "true");
+      doc.addEventListener("keydown", searchShortcut);
+      doc.defaultView.addEventListener("hashchange", function () {
+        updatePageUrl(currentTopicRelativePath(), "replace");
+        trackPageView(currentTopicRelativePath());
+      });
+    }
+    if (lookup) lookup.attach(doc);
     if (doc.title) document.title = doc.title + " - " + projectTitle;
   }
 
@@ -947,6 +1016,19 @@
     });
   }
 
+  function startSearch() {
+    if (lookup && lookup.ready()) lookup.open(globalSearchInput.value);
+    else if (isMobile()) openSearch(globalSearchInput.value || readStorage("lastSearch") || "");
+    else globalSearchInput.focus();
+  }
+
+  function searchShortcut(event) {
+    if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
+      event.preventDefault();
+      startSearch();
+    }
+  }
+
   function setupEvents() {
     sidebarToggle.addEventListener("click", toggleSidebar);
     sidebarCollapse.addEventListener("click", function () { setSidebarCollapsed(true, true); });
@@ -967,7 +1049,7 @@
       event.preventDefault();
       openSearch(globalSearchInput.value);
     });
-    mobileSearchButton.addEventListener("click", function () { openSearch(globalSearchInput.value || readStorage("lastSearch") || ""); });
+    mobileSearchButton.addEventListener("click", startSearch);
     themeButton.addEventListener("click", cycleTheme);
     themeSelect.addEventListener("change", function () { applyTheme(themeSelect.value, true); });
     fontAdjustButton.addEventListener("click", function () {
@@ -997,10 +1079,7 @@
       }
     });
     window.addEventListener("popstate", function () {
-      var path = topicUrl(getQueryPage());
-      if (!path) return;
-      nextHistoryMode = "none";
-      navigate(path, { history: "none" });
+      openEntry(getQueryPage() || body.getAttribute("data-default-page"), true);
     });
     window.addEventListener("message", function (event) {
       var data = event && event.data;
@@ -1019,13 +1098,8 @@
       } catch (error) {}
       if (currentUrl !== targetUrl) navigate(targetUrl, { history: "push" });
     });
+    document.addEventListener("keydown", searchShortcut);
     document.addEventListener("keydown", function (event) {
-      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
-        event.preventDefault();
-        if (isMobile()) openSearch(globalSearchInput.value);
-        else globalSearchInput.focus();
-        return;
-      }
       if (event.key === "Escape") {
         if (body.classList.contains("drawer-open")) closeDrawer();
         closeMoreMenu();
@@ -1059,6 +1133,15 @@
     if (isMobile()) closeDrawer();
     else setSidebarCollapsed(sidebarCollapsedByDefault(), false);
     setupEvents();
+    if (window.WebHelpLookup && /^https?:$/.test(location.protocol)) {
+      lookup = window.WebHelpLookup({
+        input: globalSearchInput, frame: contentFrame, read: readStorage, write: writeStorage,
+        navigate: openEntry, fullText: function (query) {
+          setSidebarCollapsed(false, false);
+          openSearch(query);
+        }
+      });
+    }
     setView(viewFromStorage(), { persist: false });
     var initialPath = initialTopicUrl();
     if (initialPath) contentFrame.src = initialPath;

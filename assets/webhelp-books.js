@@ -17,6 +17,7 @@
     { key: "bpgg", title: "毕格比巨献：巨人之荣耀", abbreviation: "BPGG", publishedAt: "2023-08-15", section: "official" },
     { key: "bmt", title: "万象无常书", abbreviation: "BMT", publishedAt: "2023-11-14", section: "official" },
     { key: "ua", title: "启封奥秘", abbreviation: "AU", section: "official" },
+    { key: "wow", title: "龙与地下城：魔兽世界", abbreviation: "WOW", section: "official", tocLabels: ["魔兽世界"] },
 
     { key: "scag", title: "剑湾冒险者指南", abbreviation: "SCAG", publishedAt: "2015-11-03", section: "setting" },
     { key: "wge", title: "艾伯伦寻路者指南", abbreviation: "WGE", publishedAt: "2018-07-23", section: "setting" },
@@ -35,13 +36,14 @@
     { key: "planescape", title: "异度风景：多元宇宙之冒险", abbreviation: "PAitM", publishedAt: "2023-10-17", section: "setting", memberKeys: ["so", "mpp"] },
     { key: "so", title: "印记城与外域", abbreviation: "SO", publishedAt: "2023-10-17", section: "setting" },
     { key: "mpp", title: "莫提的位面游记", abbreviation: "MPP", publishedAt: "2023-10-17", section: "setting" },
+    { key: "fr", title: "被遗忘的国度", abbreviation: "FR", section: "setting", memberKeys: ["frhof", "fraif", "lfl", "fon", "abh"] },
     { key: "frhof", title: "被遗忘的国度：费伦英雄", abbreviation: "FRHoF", section: "setting" },
     { key: "fraif", title: "被遗忘的国度：费伦冒险", abbreviation: "FRAiF", section: "setting" },
     { key: "lfl", title: "洛温：初光", abbreviation: "LFL", section: "setting" },
-    { key: "fon", title: "耐瑟瑞尔之陨", abbreviation: "FoN", section: "setting" },
+    { key: "fon", title: "耐瑟瑞尔之陨", abbreviation: "NF", section: "setting" },
     { key: "abh", title: "阿斯代伦的饥渴之书", abbreviation: "ABH", section: "setting" },
     { key: "efa", title: "艾伯伦：奇械锻炉", abbreviation: "EFA", section: "setting" },
-    { key: "rhd", title: "鸦阁魔域：魔障深藏", abbreviation: "RHD", section: "setting" },
+    { key: "rhd", title: "鸦阁魔域：魔障深藏", abbreviation: "RHW", section: "setting" },
 
     { key: "phb14", title: "玩家手册2014", abbreviation: "PHB14", publishedAt: "2014-08-19", section: "legacy" },
     { key: "dmg14", title: "城主指南2014", abbreviation: "DMG14", publishedAt: "2014-12-09", section: "legacy" },
@@ -60,6 +62,8 @@
     { key: "cbt", title: "火炬光下的克苏鲁", abbreviation: "CBT", section: "partner" },
     { key: "av", title: "憎恶魔窟", abbreviation: "AV", section: "partner" },
     { key: "gh", title: "鬼魅幽谷", abbreviation: "GH", section: "partner" },
+    { key: "ghloe", title: "鬼魅幽谷：艾弗瑞斯巢穴集", abbreviation: "GHLoE", section: "partner", tocLabels: ["艾弗瑞斯巢穴集"], ancestorTitles: ["鬼魅幽谷"] },
+    { key: "ghpp", title: "鬼魅幽谷：玩家包", abbreviation: "GHPP", section: "partner", tocLabels: ["玩家包"], ancestorTitles: ["鬼魅幽谷"] },
     { key: "ghpg", title: "鬼魅幽谷：玩家指南", abbreviation: "GHPG", section: "partner" },
     { key: "ghcg", title: "鬼魅幽谷：战役指南", abbreviation: "GHCG", section: "partner" },
     { key: "oswhap", title: "惊奇一发：节日包", abbreviation: "OSW:HAP", section: "partner" },
@@ -72,21 +76,38 @@
     { key: "dddd", title: "德罗林博士的恐龙辞典", abbreviation: "DDDD", section: "partner" },
     { key: "northlands", title: "北境系列", abbreviation: "Northlands", section: "partner", memberKeys: ["nw", "ns"] },
     { key: "nw", title: "北境世界录", abbreviation: "NW", section: "partner" },
-    { key: "ns", title: "北境故事集", abbreviation: "NS", section: "partner" },
+    { key: "ns", title: "北境萨迦集", abbreviation: "NS", section: "partner", tocLabels: ["北境故事集"] },
     { key: "sgehpp", title: "斯坦哈德的诡怖猎杀指南：玩家包", abbreviation: "SGEH:PP", section: "partner" },
     { key: "vtmbb", title: "吸血鬼：避世潜藏-血之缚", abbreviation: "VTMBB", section: "partner" },
     { key: "fgfd", title: "花卉龙博考", abbreviation: "FGFD", section: "partner" },
     { key: "tcsr", title: "塔尔多雷战役设定集：重制版", abbreviation: "TCSR", section: "partner" },
-    { key: "dod", title: "德拉肯海姆之墟", abbreviation: "DoD", section: "partner" },
+    { key: "dod", title: "德拉肯海姆之墟", abbreviation: "DoDk", section: "partner" },
     { key: "hw", title: "谦卑林", abbreviation: "HW", section: "partner" },
+    { key: "hcs", title: "谦卑林战役设定集", abbreviation: "HCS", section: "partner", ancestorTitles: ["谦卑林"] },
+    { key: "ht", title: "谦卑林故事集", abbreviation: "HT", section: "partner", ancestorTitles: ["谦卑林"] },
     { key: "tgs2", title: "狮鹫的珍宝鞍包Ⅱ", abbreviation: "TGS2", section: "partner" },
     { key: "bh", title: "血猎手", abbreviation: "BH", section: "partner" },
-    { key: "dt", title: "黯潮之书", abbreviation: "DT", section: "partner" },
+    { key: "dt", title: "黯潮之书", abbreviation: "BoET", section: "partner" },
     { key: "ill", title: "邪狱使", abbreviation: "ILL", section: "partner" },
-    { key: "aha", title: "胧忆岛：蒿野物语", abbreviation: "AHA", section: "partner" },
+    { key: "aha", title: "胧忆岛：蒿野物语", abbreviation: "OTTG", section: "partner" },
+    { key: "warlord", title: "督军", abbreviation: "督军", section: "partner" },
+    { key: "mag", title: "魔战士", abbreviation: "MAG", section: "partner" },
 
+    { key: "unearthed", title: "破解奥秘", abbreviation: "UA", section: "other", tocLabels: ["破解奥秘（UA）"] },
+    { key: "drops", title: "空际远坠", abbreviation: "Drops", section: "other", tocLabels: ["空际远坠（Drop）"] },
+    { key: "sa", title: "贤者谏言合集", abbreviation: "SA", section: "other", tocLabels: ["贤者谏言（SAE）"] },
+    { key: "muk", title: "穆克系列", abbreviation: "穆克", section: "other" },
     { key: "awm", title: "和穆克一起冒险", abbreviation: "AwM", section: "other", ancestorTitles: ["穆克系列"] },
     { key: "mtce", title: "穆克的塔莎所授万事指南", abbreviation: "MTCE", section: "other", ancestorTitles: ["穆克系列"] },
     { key: "hf", title: "英雄盛宴", abbreviation: "HF", section: "other" }
+  ];
+
+  // These collections have no stable abbreviation table. Use their direct children.
+  window.WebHelpBookCollections = [
+    { title: "纸质出版物（无具体模组内容）", ancestorTitles: ["模组相关"], section: "adventure", abbreviation: "纸质" },
+    { title: "电子出版物（无具体模组内容）", ancestorTitles: ["模组相关"], section: "adventure", abbreviation: "电子" },
+    { title: "电子资源", section: "digital", abbreviation: "电子" },
+    { title: "异界传送系列", ancestorTitles: ["电子资源"], section: "digital", abbreviation: "异界" },
+    { title: "怪物纲要系列", ancestorTitles: ["电子资源"], section: "digital", abbreviation: "纲要" }
   ];
 })();

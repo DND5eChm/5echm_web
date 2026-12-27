@@ -1,4 +1,4 @@
-:root {
+:root, html.webhelp-preview {
   --topic-bg: #f4f5f7;
   --topic-surface: #ffffff;
   --topic-surface-muted: #f7f7f8;
@@ -19,7 +19,7 @@
   background: var(--topic-bg);
 }
 
-:root[data-webhelp-theme="dark"] {
+:root[data-webhelp-theme="dark"], html.webhelp-preview[data-webhelp-theme="dark"] {
   --topic-bg: #111315;
   --topic-surface: #17191c;
   --topic-surface-muted: #1e2125;
@@ -36,6 +36,25 @@
   --scrollbar-thumb-hover: rgba(231, 233, 236, 0.48);
   --scrollbar-track: transparent;
   color-scheme: dark;
+}
+
+[data-lookup-term][aria-haspopup] {
+  cursor: pointer;
+  scroll-margin-block-start: 1em;
+}
+
+u[data-lookup-term] {
+  text-decoration: underline dotted var(--topic-accent);
+  text-underline-offset: 3px;
+}
+
+[data-lookup-term][aria-haspopup]:is(:hover, :focus-visible, :target) {
+  background-color: var(--topic-accent-soft);
+  outline: 1px solid var(--topic-border);
+}
+
+[data-lookup-term][aria-haspopup]:focus-visible {
+  outline: 2px solid var(--topic-link);
 }
 
 html,
@@ -165,6 +184,36 @@ html.webhelp-topic-document .letter {
   white-space: normal;
 }
 
+/* Full-width examples must leave room for their original 5% margins. */
+html.webhelp-topic-document div.example {
+  width: auto;
+}
+
+html.webhelp-topic-document div.ex-right {
+  max-width: calc(100% - 24px);
+  margin-right: 0;
+}
+
+/* Both full-width notes and fixed-width monster notes use little-paper. */
+html.webhelp-topic-document div.little-paper {
+  --note-inset: clamp(0px, 4vw, 32px);
+  box-sizing: border-box;
+  max-width: calc(100% - 2 * var(--note-inset));
+  margin-inline: var(--note-inset) !important;
+  padding-inline: clamp(16px, 4vw, 50px);
+}
+
+/* Replace the legacy left: 50% / margin-left: -268px centering. */
+html.webhelp-topic-document div.other {
+  left: auto;
+  margin-inline: auto;
+  max-width: calc(100% - 36px);
+}
+
+html.webhelp-topic-document div.HT {
+  max-width: calc(100% - 10px);
+}
+
 html.webhelp-topic-document .letter {
   height: auto !important;
   max-height: none !important;
@@ -262,6 +311,48 @@ html.webhelp-topic-document :not(pre) > code {
 
 html.webhelp-topic-document table {
   border-collapse: collapse;
+}
+
+/* The lookup panel supplies the page margins and scroll container. */
+html.webhelp-preview, html.webhelp-preview body {
+  padding: 0 !important;
+  background: var(--topic-surface);
+  min-height: 0;
+}
+html.webhelp-preview body > :first-child { margin-top: 0; }
+html.webhelp-preview body > :last-child { margin-bottom: 0; }
+html.webhelp-preview body div {
+  max-width: 100%;
+  box-sizing: border-box;
+}
+html.webhelp-preview body :is(.stat-block, .little-paper) {
+  margin-inline: 0 !important;
+  max-width: 100%;
+}
+html.webhelp-preview body img { height: auto !important; }
+html.webhelp-preview :is(.preview-illustrated, .preview-illustrated > tbody,
+  .preview-illustrated > tbody > tr, .preview-illustrated > tbody > tr > td) {
+  display: block;
+  width: 100% !important;
+  padding: 0;
+}
+html.webhelp-preview .webhelp-table-scroll > table.table-enhanced {
+  min-width: min-content;
+  margin: 0;
+}
+html.webhelp-preview .webhelp-table-scroll > table.table-enhanced :is(th, td) {
+  overflow-wrap: normal;
+}
+html.webhelp-preview .stat-block > .webhelp-table-scroll { margin: 0; }
+html.webhelp-preview[data-webhelp-theme="dark"] :is(u, u em, u i, h5, h6) {
+  color: var(--topic-accent);
+}
+html.webhelp-preview[data-webhelp-theme="dark"] :is([bgcolor], .little-paper, [style*="background-color" i]) {
+  background-color: var(--topic-surface-muted) !important;
+  color: var(--topic-text) !important;
+}
+html.webhelp-preview[data-webhelp-theme="dark"] :is(font[color], [style*="color:" i]) {
+  color: var(--topic-text) !important;
 }
 
 html.webhelp-topic-document th,
@@ -451,7 +542,7 @@ body.webhelp-home {
 
 .webhelp-bookshelf-tier-rules {
   display: grid;
-  grid-template-columns: minmax(180px, 3fr) minmax(250px, 5fr) minmax(300px, 6fr);
+  grid-template-columns: minmax(180px, 3fr) minmax(250px, 5fr) minmax(300px, 8fr);
   align-items: end;
   min-width: 0;
 }
@@ -505,12 +596,14 @@ body.webhelp-home {
 }
 
 .webhelp-bookshelf-group-official { --bookshelf-group-accent: #765427; }
+.webhelp-bookshelf-group-digital,
 .webhelp-bookshelf-group-setting { --bookshelf-group-accent: #28564a; }
 .webhelp-bookshelf-group-legacy { --bookshelf-group-accent: #5b5a57; }
 .webhelp-bookshelf-group-partner { --bookshelf-group-accent: #51406f; }
 .webhelp-bookshelf-group-other { --bookshelf-group-accent: #76512e; }
 
 :root[data-webhelp-theme="dark"] .webhelp-bookshelf-group-official { --bookshelf-group-accent: #d0a55d; }
+:root[data-webhelp-theme="dark"] .webhelp-bookshelf-group-digital,
 :root[data-webhelp-theme="dark"] .webhelp-bookshelf-group-setting { --bookshelf-group-accent: #70ad99; }
 :root[data-webhelp-theme="dark"] .webhelp-bookshelf-group-legacy { --bookshelf-group-accent: #aaa59c; }
 :root[data-webhelp-theme="dark"] .webhelp-bookshelf-group-partner { --bookshelf-group-accent: #a997cd; }
@@ -578,18 +671,6 @@ body.webhelp-home {
   box-shadow: inset 0 12px 18px color-mix(in srgb, var(--bookshelf-group-accent) 4%, transparent);
 }
 
-.webhelp-bookshelf-group-other .webhelp-bookcase {
-  display: flex;
-  align-items: flex-end;
-  justify-content: flex-start;
-  gap: 6px;
-}
-
-.webhelp-bookshelf-group-other .webhelp-book {
-  flex: 0 0 auto;
-  justify-self: auto;
-}
-
 .webhelp-book {
   position: relative;
   align-self: end;
@@ -597,6 +678,7 @@ body.webhelp-home {
   display: flex;
   flex-direction: column;
   width: clamp(42px, 4.2vw, 58px);
+  max-width: 100%;
   height: var(--book-height, 156px);
   max-height: 228px;
   margin: 0 0 24px;
@@ -642,22 +724,6 @@ body.webhelp-home {
   transform: translateY(-7px);
 }
 
-.webhelp-book-unavailable {
-  filter: saturate(0.58) brightness(0.88);
-}
-
-.webhelp-book-unavailable::before {
-  position: absolute;
-  top: 8px;
-  left: 4px;
-  width: 5px;
-  height: 5px;
-  background: #dcc99f;
-  border-radius: 50%;
-  box-shadow: 0 0 0 1px rgba(40, 23, 14, 0.45);
-  content: "";
-}
-
 .webhelp-book-name {
   flex: 1 1 auto;
   align-self: center;
@@ -665,7 +731,8 @@ body.webhelp-home {
   font-family: Georgia, "Noto Serif SC", "Songti SC", serif;
   font-size: clamp(12px, 0.86rem, 15px);
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: 0;
+  overflow-wrap: anywhere;
   line-height: 1.12;
   text-align: start;
   text-shadow: 0 1px 1px rgba(0, 0, 0, 0.5);
@@ -683,11 +750,10 @@ body.webhelp-home {
   font-family: "Segoe UI", sans-serif;
   font-size: 10px;
   font-weight: 700;
-  letter-spacing: -0.02em;
+  letter-spacing: 0;
   line-height: 1.1;
   text-align: center;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  white-space: normal;
 }
 
 .webhelp-book-tone-0 { --book-color: #54201f; --book-highlight: #7d312c; }
@@ -902,10 +968,6 @@ body.webhelp-home {
     grid-template-columns: repeat(auto-fit, minmax(42px, 1fr));
     gap: 0 4px;
     padding-inline: 7px;
-  }
-
-  .webhelp-bookshelf-group-other .webhelp-bookcase {
-    gap: 4px;
   }
 
   .webhelp-book {

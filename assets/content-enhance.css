@@ -1,4 +1,4 @@
-:root {
+:root, html.webhelp-preview {
   --table-header: #f1efec;
   --table-stripe: #faf9f7;
   --table-hover: #f6f2ef;
@@ -1305,7 +1305,7 @@ html.webhelp-topic-document .statblock-layout-scroll {
   }
 }
 
-:root[data-webhelp-theme="dark"] {
+:root[data-webhelp-theme="dark"], html.webhelp-preview[data-webhelp-theme="dark"] {
   --table-header: #292526;
   --table-stripe: #1d1f21;
   --table-hover: #252326;

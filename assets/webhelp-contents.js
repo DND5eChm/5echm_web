@@ -232,16 +232,28 @@
     return Boolean(text) && !/^[—–-]+$/.test(text) && text.indexOf("分割线") === -1;
   }
 
+  var bookNodes;
+
   function findBookNode(book) {
+    if (Number.isInteger(book.nodeId)) {
+      var label = get("l" + book.nodeId);
+      return label && label.closest(".nav-node");
+    }
+    if (!bookNodes) {
+      bookNodes = new Map();
+      document.querySelectorAll(".nav-node").forEach(function (node) {
+        var name = normaliseBookLabel(ownLabel(node));
+        if (!bookNodes.has(name)) bookNodes.set(name, []);
+        bookNodes.get(name).push(node);
+      });
+    }
     var labels = [book && book.title].concat(book && book.tocLabels || [])
       .map(normaliseBookLabel)
       .filter(Boolean);
     var ancestorLabels = (book && book.ancestorTitles || []).map(normaliseBookLabel).filter(Boolean);
-    function matches(node, requireAncestor) {
-      var label = nodeLabelElement(node);
-      if (!label || labels.indexOf(normaliseBookLabel(label.textContent)) === -1) return false;
-      if (!requireAncestor || !ancestorLabels.length) return true;
+    function matches(node) {
       var parent = node.parentElement && node.parentElement.closest ? node.parentElement.closest(".nav-node") : null;
+      if (!ancestorLabels.length) return !parent;
       while (parent) {
         var parentLabel = nodeLabelElement(parent);
         if (parentLabel && ancestorLabels.indexOf(normaliseBookLabel(parentLabel.textContent)) !== -1) return true;
@@ -249,12 +261,11 @@
       }
       return false;
     }
-    var rootMatch = rootNodes().find(function (node) { return matches(node, false); });
-    if (rootMatch) return rootMatch;
-    if (!ancestorLabels.length) return null;
-    return Array.prototype.find.call(document.querySelectorAll(".nav-node"), function (node) {
-      return matches(node, true);
-    }) || null;
+    for (var name of labels) {
+      var match = (bookNodes.get(name) || []).find(matches);
+      if (match) return match;
+    }
+    return null;
   }
 
   function bookNodeRecord(node) {
@@ -274,13 +285,20 @@
     var node = findBookNode(book || {});
     if (!node) return null;
     var branch = directBranch(node);
-    var entries = Array.prototype.map.call(node.querySelectorAll(".nav-node"), bookNodeRecord)
-      .filter(Boolean);
+    var entries = Array.prototype.filter.call(node.querySelectorAll(".nav-node"), function (child) {
+      return isContentLabel(ownLabel(child));
+    });
+    var link = nodeLink(node);
+    var children = childNodes(branch).map(bookNodeRecord).filter(Boolean);
+    if (!children.length && link && link.getAttribute("href") !== "#") {
+      children.push(bookNodeRecord(node));
+    }
+    if (!children.length) return null;
     return {
       id: nodeId(node),
       title: (nodeLabelElement(node).textContent || "").replace(/\s+/g, " ").trim(),
-      count: entries.length,
-      children: childNodes(branch).map(bookNodeRecord).filter(Boolean)
+      count: entries.length || 1,
+      children: children
     };
   }
 

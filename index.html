@@ -9,6 +9,7 @@
   <link rel="icon" href="favicon.ico">
   <script src="assets/webhelp-prepaint.js" data-webhelp-kind="shell"></script>
   <link rel="stylesheet" href="assets/webhelp-shell.css">
+  <link rel="stylesheet" href="assets/webhelp-lookup.css">
   <script>
     window._hmt = window._hmt || [];
     window._hmt.push(["_setAutoPageview", false]);
@@ -76,6 +77,9 @@
     </form>
 
     <nav class="header-actions" aria-label="阅读工具">
+      <button class="icon-button" id="lookupShelf" type="button" aria-label="我的屏风" title="我的屏风" hidden>
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v16H3zM9 4v16M15 4v16"/></svg>
+      </button>
       <button class="icon-button mobile-search-button" id="mobileSearchButton" type="button" aria-label="全文搜索" title="全文搜索">
         <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>
       </button>
@@ -186,7 +190,43 @@
   <button class="drawer-backdrop" id="drawerBackdrop" type="button" aria-label="关闭目录" tabindex="-1"></button>
   <div class="live-region" id="liveRegion" aria-live="polite" aria-atomic="true"></div>
 
+  <dialog id="lookup" aria-label="万法检索">
+    <form id="lookupForm" role="search">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>
+      <input id="lookupQuery" type="search" placeholder="词条、中英文名、拼音首字母或筛选条件" autocomplete="off" aria-label="查找词条" role="combobox" aria-expanded="true" aria-controls="lookupList" aria-autocomplete="list" autofocus>
+      <button type="button" id="lookupFull">全文搜索</button>
+      <button type="button" id="lookupClose" class="icon-button" aria-label="关闭检索" title="关闭检索">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+      </button>
+    </form>
+    <div class="lookup-tools">
+      <select id="lookupKind" aria-label="词条类别">
+        <option value="">全部类别</option>
+        <option value="rule">规则术语</option>
+        <option value="spell">法术</option>
+        <option value="item">物品</option>
+        <option value="monster">怪物</option>
+      </select>
+      <select id="lookupSource" aria-label="资料来源"><option value="">全部来源</option></select>
+      <button id="lookupSaved" type="button" aria-pressed="false">我的屏风</button>
+      <button id="lookupFilters" type="button" aria-expanded="false" aria-controls="lookupOptions">筛选与收藏</button>
+    </div>
+    <div id="lookupOptions" hidden></div>
+    <div class="lookup-layout">
+      <div class="lookup-results">
+        <div class="lookup-caption" id="lookupCount" role="status"></div>
+        <div id="lookupList" role="listbox" aria-label="词条结果"></div>
+      </div>
+      <section id="lookupDetail" aria-label="词条预览" tabindex="-1"></section>
+    </div>
+    <div id="lookupStatus" role="status" hidden></div>
+  </dialog>
+  <aside id="lookupPeek" aria-label="快速预览" hidden></aside>
   <script src="assets/webhelp-books.js"></script>
+  <script src="assets/webhelp-library.js"></script>
+  <script src="assets/webhelp-visuals.js"></script>
+  <script src="assets/webhelp-preview.js"></script>
+  <script src="assets/webhelp-lookup.js"></script>
   <script src="assets/webhelp-shell.js"></script>
 </body>
 </html>
